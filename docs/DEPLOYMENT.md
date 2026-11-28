@@ -93,8 +93,17 @@ sudo -u "$SITE_USER" -H bash -lc "export PATH=/opt/plesk/node/24/bin:\$PATH; cd 
 
 ### 5. Migración y datos iniciales
 
-`npm run db:migrate` (drizzle-kit) **no** ve las variables del panel desde una sesión SSH: pasar
+`npm run db:migrate` corre `scripts/migrate.ts` (migrador propio: no ejecuta `CREATE SCHEMA`, porque
+los usuarios de PostgreSQL que crea Plesk no tienen ese permiso; registra en
+`public.__drizzle_migrations`). **No** ve las variables del panel desde una sesión SSH: pasar
 `DATABASE_URL` por stdin, sin mostrarla.
+
+**Sin SSH** (como se hizo en producción): en Plesk → Node.js → variables, poner
+`RUN_SETUP_ON_START=true` (y `ADMIN_EMAIL`, `ADMIN_NAME`, `ADMIN_PASSWORD`), Restart App y abrir
+`/api/health`. `app.js` corre migración + admin + KB antes de arrancar y deja el resultado en
+`.setup-last.log` (se ve desde el Administrador de archivos). Después **sacar** `RUN_SETUP_ON_START`
+y `ADMIN_PASSWORD` y hacer Restart App. La consola "Run Node.js commands" de Plesk **no** pasa las
+variables del panel, por eso no sirve para migrar.
 
 ```bash
 read -rs DATABASE_URL; export DATABASE_URL        # pegar la URL (no se muestra)
@@ -173,7 +182,7 @@ Cada cambio de variables necesita **Restart App**.
 1. Backup: `pg_dump "$DATABASE_URL" -Fc -f $BK_DIR/base.dump` (si hay migración) y copia de `.next`.
 2. Plesk → Git → **Extraer actualizaciones** (+ Implementar), confirmar el commit.
 3. Si cambió `package.json` / `package-lock.json`: `npm ci` como usuario del sitio.
-4. Si hay migración nueva: paso 5 (`db:migrate`).
+4. Si hay migración nueva: paso 5 (`db:migrate`, o `RUN_SETUP_ON_START=true` + Restart App sin SSH).
 5. Paso 6: build, Restart App y verificación. `/api/health` OK **no** prueba que corra el build
    nuevo: mirar la fecha de `.next/BUILD_ID` y un cambio visible.
 

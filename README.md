@@ -6,6 +6,9 @@ WhatsApp, asistente IA que califica y deriva, emails con plantillas y reportes d
 
 Base técnica: copia adaptada del CRM `crecer` (sin todo lo inmobiliario).
 
+> **Para continuar el trabajo** (estado, producción, pendientes y prompt para Claude): ver
+> [`docs/HANDOFF.md`](docs/HANDOFF.md).
+
 ## Stack
 
 - **Next.js** 16 (App Router) + **TypeScript** + Tailwind / shadcn
