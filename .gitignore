@@ -71,3 +71,4 @@ next-env.d.ts
 Desktop.ini
 
 # duplicate brand drops at repo root (canonical copies live in public/brand)
+.setup-last.log
