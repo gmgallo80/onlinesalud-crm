@@ -24,7 +24,7 @@ function runSetupOnStart() {
   if (process.env.RUN_SETUP_ON_START !== "true") return;
   const bin = (name) => path.join(__dirname, "node_modules", ".bin", name);
   const steps = [
-    ["migrate", bin("drizzle-kit"), ["migrate"]],
+    ["migrate", bin("tsx"), ["scripts/migrate.ts"]],
     ["admin", bin("tsx"), ["scripts/create-admin.ts"]],
     ["kb", bin("tsx"), ["scripts/kb-import.ts", "--execute"]],
   ];
