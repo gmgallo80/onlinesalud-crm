@@ -28,9 +28,11 @@ function runSetupOnStart() {
     ["admin", bin("tsx"), ["scripts/create-admin.ts"]],
     ["kb", bin("tsx"), ["scripts/kb-import.ts", "--execute"]],
   ];
+  // Passenger's PATH may not include node: the .bin shims use `#!/usr/bin/env node`.
+  const env = { ...process.env, PATH: `${path.dirname(process.execPath)}${path.delimiter}${process.env.PATH || ""}` };
   const lines = [`setup ${new Date().toISOString()}`];
   for (const [name, cmd, args] of steps) {
-    const r = spawnSync(cmd, args, { cwd: __dirname, env: process.env, encoding: "utf8", timeout: 120_000 });
+    const r = spawnSync(cmd, args, { cwd: __dirname, env, encoding: "utf8", timeout: 120_000 });
     const out = `${r.stdout || ""}${r.stderr || ""}`.replace(/postgres(ql)?:\/\/[^\s"']+/g, "postgresql://***");
     lines.push(`== ${name}: exit ${r.status}${r.error ? ` (${r.error.message})` : ""}`, out.trim());
     if (name === "migrate" && r.status !== 0) break;
