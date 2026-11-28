@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 
+import { ForbiddenNotice, isForbiddenError } from "@/components/admin/forbidden-notice";
 import { PageHeader } from "@/components/admin/page-header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { db, isDbConfigured } from "@/db";
@@ -20,15 +21,17 @@ const OPEN: LeadStage[] = ["NEW", "CONTACTED", "QUOTED", "DOCUMENTATION", "SUBMI
 export default async function DashboardPage({
   searchParams,
 }: {
-  searchParams: Promise<{ period?: string }>;
+  searchParams: Promise<{ period?: string; error?: string | string[] }>;
 }) {
   const session = await requireAuth();
-  const { period } = await searchParams;
+  const { period, error } = await searchParams;
+  const forbidden = isForbiddenError(error) ? <ForbiddenNotice /> : null;
   const org = isDbConfigured() ? await getDefaultOrganization() : null;
 
   if (!org) {
     return (
       <div className="space-y-6">
+        {forbidden}
         <PageHeader title={`Hola, ${session.fullName.split(" ")[0]}`} description="Online Salud CRM" />
         <p className="text-sm text-muted-foreground">
           Configurá DATABASE_URL y corré las migraciones y el seed para ver el panel.
@@ -50,6 +53,7 @@ export default async function DashboardPage({
 
   return (
     <div className="space-y-6">
+      {forbidden}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <PageHeader
           title={`Hola, ${session.fullName.split(" ")[0]}`}
