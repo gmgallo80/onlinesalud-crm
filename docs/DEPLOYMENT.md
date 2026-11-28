@@ -103,7 +103,7 @@ printf '%s\n' "$DATABASE_URL" | sudo -u "$SITE_USER" -H bash -lc "
   export PATH=/opt/plesk/node/24/bin:\$PATH
   cd '$SITE' && NODE_ENV=production npm run db:migrate
 "
-psql "$DATABASE_URL" -Atc "select count(*) from drizzle.__drizzle_migrations;"   # 1
+psql "$DATABASE_URL" -Atc "select count(*) from public.__drizzle_migrations;"   # 1
 ```
 
 Los `NOTICE … identifier … will be truncated` son esperables.

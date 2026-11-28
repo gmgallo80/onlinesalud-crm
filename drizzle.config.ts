@@ -28,6 +28,9 @@ export default defineConfig({
   dbCredentials: {
     url: databaseUrl,
   },
+  // Plesk's database users cannot CREATE SCHEMA, so the journal table lives in
+  // public instead of drizzle-kit's default "drizzle" schema.
+  migrations: { schema: "public", table: "__drizzle_migrations" },
   verbose: true,
   strict: true,
 });

@@ -16,8 +16,13 @@ async function main() {
   try {
     const [who] = await client`select current_user as "user", current_database() as db`;
     console.log(`connected as ${who.user} to ${who.db}`);
-    await migrate(drizzle(client), { migrationsFolder: path.join(process.cwd(), "src/db/migrations") });
-    const [row] = await client`select count(*)::int as n from drizzle.__drizzle_migrations`;
+    // Same journal location as drizzle.config.ts (public: no CREATE SCHEMA needed).
+    await migrate(drizzle(client), {
+      migrationsFolder: path.join(process.cwd(), "src/db/migrations"),
+      migrationsSchema: "public",
+      migrationsTable: "__drizzle_migrations",
+    });
+    const [row] = await client`select count(*)::int as n from public.__drizzle_migrations`;
     console.log(`migrations applied: ${row.n}`);
   } finally {
     await client.end({ timeout: 5 });
