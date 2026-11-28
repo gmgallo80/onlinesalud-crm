@@ -1,0 +1,20 @@
+.workspace {
+  color: #334155;
+}
+
+/* Scoped to the back office; shared components keep their public-site styles. */
+.workspace :global(main .bg-card) {
+  border-color: #e2e8f0;
+  border-radius: 0.875rem;
+  background-color: #fff;
+  box-shadow: 0 1px 3px rgb(15 23 42 / 0.035);
+}
+
+.workspace :global(main input:focus-visible),
+.workspace :global(main select:focus-visible),
+.workspace :global(main textarea:focus-visible),
+.workspace :global(a:focus-visible),
+.workspace :global(button:focus-visible) {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}

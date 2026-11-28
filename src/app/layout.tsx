@@ -1,0 +1,58 @@
+import type { Metadata, Viewport } from "next";
+import { Montserrat, Nunito_Sans } from "next/font/google";
+import { Toaster } from "sonner";
+
+import "./globals.css";
+
+/**
+ * Brand typography fallbacks (official faces not licensed in-repo):
+ * - Display ← Louis George Cafe Negrita → Nunito Sans
+ * - Body    ← Avenir LT Std 35 Light   → Montserrat
+ * See public/brand/README.md
+ */
+const displayFont = Nunito_Sans({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  display: "swap",
+});
+
+const bodyFont = Montserrat({
+  variable: "--font-body",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  display: "swap",
+});
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
+export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"
+  ),
+  title: {
+    default: "Online Salud CRM",
+    template: "%s | Online Salud CRM",
+  },
+  description: "CRM de Online Salud para la venta de planes de medicina prepaga.",
+  icons: { icon: "/brand/icon.svg" },
+  robots: { index: false, follow: false },
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang="es"
+      className={`${displayFont.variable} ${bodyFont.variable} h-full antialiased`}
+    >
+      <body className="min-h-full flex flex-col font-sans font-normal">
+        {children}
+        <Toaster position="top-center" richColors closeButton />
+      </body>
+    </html>
+  );
+}

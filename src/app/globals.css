@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+/*
+  Online Salud brand tokens — same palette as the intranet.
+  Brand teal is the accent; surfaces stay neutral.
+*/
+:root {
+  --brand: #0e7c7b;
+  --brand-hover: #0a5f5e;
+  --brand-soft: #e1f2f1;
+  --brand-accent: #f2a33a;
+  --brand-accent-hover: #d98c22;
+  --brand-red: #e5484d;
+  --brand-red-hover: #c93a3f;
+  --brand-black: #0a0a0a;
+  --brand-white: #ffffff;
+
+  --brand-ink: #0a0a0a;
+  --brand-charcoal: #171717;
+  --brand-stone: #667085;
+  --brand-off-white: #f5f5f4;
+  --brand-cream: #fafafa;
+  --brand-line: #e4e4e7;
+
+  /* Legacy aliases */
+  --brand-champagne: var(--brand-accent);
+  --brand-champagne-hover: var(--brand-accent-hover);
+
+  --background: #fafafa;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --primary: #0e7c7b;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #0a0a0a;
+  --muted: #f4f4f5;
+  --muted-foreground: #667085;
+  --accent: #f4f4f5;
+  --accent-foreground: #0a0a0a;
+  --destructive: var(--brand-red);
+  --destructive-foreground: #ffffff;
+  --border: #e4e4e7;
+  --input: #e4e4e7;
+  --ring: var(--brand);
+  --radius: 0.375rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-accent-hover: var(--brand-accent-hover);
+  --color-brand-red: var(--brand-red);
+  --color-brand-red-hover: var(--brand-red-hover);
+  --color-brand-black: var(--brand-black);
+  --color-brand-white: var(--brand-white);
+
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-charcoal: var(--brand-charcoal);
+  --color-brand-stone: var(--brand-stone);
+  --color-brand-off-white: var(--brand-off-white);
+  --color-brand-cream: var(--brand-cream);
+  --color-brand-line: var(--brand-line);
+  --color-brand-champagne: var(--brand-accent);
+  --color-brand-champagne-hover: var(--brand-accent-hover);
+  --color-brand-gold: var(--brand-accent);
+  --color-brand-gold-hover: var(--brand-accent-hover);
+  --color-brand-navy: var(--brand-ink);
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 6px);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+html {
+  scroll-padding-top: 8.5rem;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), "Segoe UI", system-ui, sans-serif;
+  font-weight: 400;
+}
+
+.font-display {
+  font-family: var(--font-display), "Segoe UI", system-ui, sans-serif;
+  font-weight: 700;
+}
+
+@keyframes landing-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.landing-reveal {
+  animation: landing-fade-up 0.7s ease-out both;
+}
+
+.landing-reveal-delay-1 {
+  animation-delay: 0.08s;
+}
+.landing-reveal-delay-2 {
+  animation-delay: 0.16s;
+}
+.landing-reveal-delay-3 {
+  animation-delay: 0.24s;
+}
+
+.admin-shell {
+  --background: #fafafa;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --border: #e4e4e7;
+  --primary: #0e7c7b;
+  --primary-foreground: #ffffff;
+  --ring: var(--brand);
+  --destructive: var(--brand-red);
+}
+
+.admin-shell main {
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-reveal,
+  .landing-reveal-delay-1,
+  .landing-reveal-delay-2,
+  .landing-reveal-delay-3 {
+    animation: none;
+  }
+}

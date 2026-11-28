@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: onlinesalud-postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: onlinesalud
+      POSTGRES_PASSWORD: onlinesalud_dev_password
+      POSTGRES_DB: onlinesalud_crm
+    volumes:
+      - onlinesalud_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U onlinesalud -d onlinesalud_crm"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  onlinesalud_pg_data:
