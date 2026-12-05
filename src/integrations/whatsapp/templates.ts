@@ -1,5 +1,5 @@
 /**
- * WhatsApp Cloud API template catalog for Online Salud CRM.
+ * WhatsApp Cloud API template catalog for ON BROKER CRM.
  *
  * Outside the 24h customer window WhatsApp only accepts approved templates.
  * Each template here must be created in Meta WhatsApp Manager with the SAME
@@ -43,7 +43,7 @@ const DEFINITIONS: Record<WhatsAppTemplateKey, TemplateDefinition> = {
     category: "UTILITY",
     params: ["nombre"],
     preview: (v) =>
-      `Hola, ${v.nombre}. Te escribimos de Online Salud por tu consulta sobre planes de salud.\n\n¿Te parece si te pasamos opciones y valores por acá?`,
+      `Hola, ${v.nombre}. Te escribimos de ON BROKER por tu consulta sobre planes de salud.\n\n¿Te parece si te pasamos opciones y valores por acá?`,
   },
   COTIZACION: {
     label: "Envío de cotización",

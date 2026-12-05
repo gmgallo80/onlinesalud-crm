@@ -2,6 +2,7 @@ import { and, eq, exists, ilike, or, sql, desc, isNull, inArray } from "drizzle-
 import { db, type DbClient } from "@/db";
 import { contacts, leads, users, conversations, notes, tasks, healthProviders } from "@/db/schema";
 import { contactDocuments } from "@/db/contact-records";
+import { contactTagAssignments } from "@/db/contact-tags";
 import { canViewAllLeads, canViewAllConversations } from "@/lib/auth/policies";
 import type { SessionUser, UserRole } from "@/lib/auth/types";
 import { resolveDbUserId } from "@/lib/auth/resolve-user";
@@ -30,9 +31,12 @@ export function leadScope(viewer: ContactViewer) {
   return and(eq(leads.organizationId, viewer.organizationId), canViewAllLeads(viewer.role) ? undefined : eq(leads.assignedToId, viewer.id));
 }
 
-export async function listContacts(viewer: ContactViewer, query: string, page: number) {
+export async function listContacts(viewer: ContactViewer, query: string, page: number, tagId?: string | null) {
   const q = query.trim().slice(0, 100).replace(/[\\%_]/g, "\\$&");
-  const where = and(contactScope(db, viewer), q ? or(
+  const tagFilter = tagId && UUID.test(tagId) ? exists(db.select({ x: sql`1` }).from(contactTagAssignments).where(and(
+    eq(contactTagAssignments.organizationId, viewer.organizationId), eq(contactTagAssignments.contactId, contacts.id),
+    eq(contactTagAssignments.tagId, tagId)))) : undefined;
+  const where = and(contactScope(db, viewer), tagFilter, q ? or(
     ilike(sql`concat_ws(' ', ${contacts.firstName}, ${contacts.lastName})`, `%${q}%`),
     ilike(contacts.phone, `%${q}%`), ilike(contacts.email, `%${q}%`)) : undefined);
   const [rows, count] = await Promise.all([

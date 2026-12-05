@@ -112,7 +112,7 @@ export function writeAdsConsent(
 }
 
 /**
- * The form checkbox authorizes Online Salud to contact the person.
+ * The form checkbox authorizes ON BROKER to contact the person.
  * Advertising measurement is a separate, explicit choice.
  */
 export function advertisingConsentGranted(input: {

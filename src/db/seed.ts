@@ -1,5 +1,5 @@
 /**
- * Seed demo data for Online Salud CRM.
+ * Seed demo data for ON BROKER CRM.
  * All rows marked is_demo=true can be cleared with: npm run db:seed:clear-demo
  *
  * Usage:
@@ -71,7 +71,7 @@ async function main() {
     [org] = await db
       .insert(schema.organizations)
       .values({
-        name: "Online Salud",
+        name: "ON BROKER",
         slug: ORG_SLUG,
         timezone: "America/Argentina/Buenos_Aires",
         isDemo: false,

@@ -81,7 +81,7 @@ export default async function GoogleCalendarPage({ searchParams }: { searchParam
         {view.status === "ACTIVE" ? (
           <dl className="grid gap-2 text-sm sm:grid-cols-2">
             <div>
-              <dt className="text-slate-500">Calendario «Online Salud CRM»</dt>
+              <dt className="text-slate-500">Calendario «ON BROKER CRM»</dt>
               <dd className="text-slate-900">{view.calendarState === "OK" ? "Creado" : view.calendarState === "MISSING" ? "Fue eliminado en Google" : "Pendiente"}</dd>
             </div>
             <div>
@@ -105,7 +105,7 @@ export default async function GoogleCalendarPage({ searchParams }: { searchParam
           <div className="flex flex-wrap gap-3">
             {view.status === "NONE" || view.status === "DISCONNECTED" ? <ConnectForm label="Conectar Google Calendar" /> : null}
             {view.status === "NEEDS_RECONNECT" ? <ConnectForm label="Reconectar Google Calendar" /> : null}
-            {view.status === "ACTIVE" && view.calendarState === "MISSING" ? <GoogleConnectionButton kind="recreate" label="Crear de nuevo «Online Salud CRM»" /> : null}
+            {view.status === "ACTIVE" && view.calendarState === "MISSING" ? <GoogleConnectionButton kind="recreate" label="Crear de nuevo «ON BROKER CRM»" /> : null}
             {view.status === "ACTIVE" && !view.freeBusy ? <ConnectForm label="Compartir mi disponibilidad" purpose="disponibilidad" primary={false} /> : null}
             {view.status === "ACTIVE" && view.freeBusy ? <GoogleConnectionButton kind="stopSharing" label="Dejar de compartir disponibilidad" /> : null}
             {view.status === "ACTIVE" || view.status === "NEEDS_RECONNECT" ? <GoogleConnectionButton kind="disconnect" label="Desconectar" tone="danger" /> : null}
@@ -118,7 +118,7 @@ export default async function GoogleCalendarPage({ searchParams }: { searchParam
           <ShieldCheck className="size-5 text-emerald-700" aria-hidden /> Qué hace y qué no hace el CRM con tu cuenta
         </p>
         <ul className="ml-5 list-disc space-y-1">
-          <li>Crea un calendario secundario «Online Salud CRM» y solo administra los eventos que crea ahí. No lee ni modifica tus otros calendarios.</li>
+          <li>Crea un calendario secundario «ON BROKER CRM» y solo administra los eventos que crea ahí. No lee ni modifica tus otros calendarios.</li>
           <li>Copia únicamente las citas confirmadas: título, horario, ubicación, tipo y un enlace al CRM que requiere iniciar sesión. No copia observaciones, documentos, comisiones ni conversaciones.</li>
           <li>No invita a nadie ni envía mensajes. Los eventos personales no se importan al CRM.</li>
           <li>Si cambiás en Google el horario, el título o la ubicación de una cita confirmada, o la eliminás, el CRM lo registra. El resto de los datos solo se cambia desde el CRM.</li>

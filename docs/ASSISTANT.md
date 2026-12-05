@@ -1,4 +1,4 @@
-# Asistente IA — Online Salud
+# Asistente IA — ON BROKER
 
 El asistente atiende consultas por WhatsApp sobre prepagas, **califica** al lead (edades del
 grupo, tipo de ingreso, zona y prepaga de interés) y lo **deriva a un vendedor** con una tarea

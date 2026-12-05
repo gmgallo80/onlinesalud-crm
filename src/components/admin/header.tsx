@@ -40,7 +40,7 @@ export function AdminHeader({ user, onMenuClick }: AdminHeaderProps) {
           </Button>
         ) : null}
         <p className="truncate text-sm font-medium text-zinc-900 md:hidden">
-          Online Salud CRM
+          ON BROKER CRM
         </p>
         <form action="/admin/contacts" className="hidden items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 md:flex">
           <Search className="size-4 text-slate-400" aria-hidden="true" />

@@ -35,10 +35,10 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"
   ),
   title: {
-    default: "Online Salud CRM",
-    template: "%s | Online Salud CRM",
+    default: "ON BROKER CRM",
+    template: "%s | ON BROKER CRM",
   },
-  description: "CRM de Online Salud para la venta de planes de medicina prepaga.",
+  description: "CRM de ON BROKER para la venta de planes de medicina prepaga.",
   icons: { icon: "/brand/icon.svg" },
   robots: { index: false, follow: false },
 };

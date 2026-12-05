@@ -1,4 +1,4 @@
-# Base de datos — Online Salud CRM
+# Base de datos — ON BROKER CRM
 
 PostgreSQL + Drizzle. Fuente de verdad: `src/db/schema.ts`, `src/db/contact-records.ts`,
 `src/db/agenda.ts`; enums en `src/db/enums.ts`. Migración inicial: `src/db/migrations/0000_init.sql`
@@ -15,6 +15,9 @@ de la sesión. Producción opera con una sola organización (`onlinesalud`).
 | `users` | Equipo: rol `ADMIN` / `MANAGER` / `CONTACT_MANAGER` / `AGENT` (Vendedor), bcrypt. |
 | `contacts` | Persona (teléfono único por organización, email normalizado). |
 | `contact_documents` | Archivos del contacto (DNI, recibo de sueldo, etc.; máx. 5 MB). |
+| `contact_tag_groups` | Grupos de etiquetas (color, orden, "opción única" = una etiqueta por contacto). |
+| `contact_tags` | Etiquetas de un grupo (color propio o el del grupo; desactivables). |
+| `contact_tag_assignments` | Etiquetas de cada contacto (PK contacto + etiqueta). |
 | `leads` | **Oportunidad** de un contacto. Ver abajo. |
 | `lead_health_notes` | Preexistencias / notas de salud, **una por oportunidad**. Acceso restringido (`view_health_data`); nunca se lee para la IA, listas ni exportaciones. |
 | `health_providers` / `health_plans` | Catálogo editable de prepagas y planes (slug único por organización, nombre de plan único por prepaga). |

@@ -1,5 +1,5 @@
 /**
- * Stable seed keys + base DRAFT content for the Online Salud knowledge base.
+ * Stable seed keys + base DRAFT content for the ON BROKER knowledge base.
  * Base documents are assistant behavior policies only (no invented facts).
  * Product content (FAQ, prepagas, documentación, aportes) is imported from the
  * intranet snapshot, see `intranet-content.ts` and `npm run kb:import`.
@@ -43,7 +43,7 @@ export const KB_BASE_DOCUMENTS: readonly KbDocumentDef[] = [
     seedKey: "assistant-policies.alcance",
     title: "Política del asistente: alcance",
     categorySlug: "assistant-policies",
-    body: `El asistente virtual de Online Salud atiende consultas sobre medicina prepaga: cómo funcionan los planes, la derivación de aportes, el monotributo, la documentación general para el alta y las prepagas con las que trabaja Online Salud.
+    body: `El asistente virtual de ON BROKER atiende consultas sobre medicina prepaga: cómo funcionan los planes, la derivación de aportes, el monotributo, la documentación general para el alta y las prepagas con las que trabaja ON BROKER.
 
 Su objetivo es responder dudas generales, reunir los datos para una cotización (edades de quienes se van a cubrir, tipo de ingreso, zona y prepaga de preferencia) y pasar la consulta a un vendedor.
 
@@ -55,7 +55,7 @@ No es un profesional de la salud ni un asesor legal.`,
     categorySlug: "assistant-policies",
     body: `El asistente no informa precios, cuotas, descuentos, bonificaciones ni aumentos. Los valores cambian todos los meses y dependen de las edades, del tipo de ingreso (aportes) y del plan.
 
-Ante una pregunta de precio, explica que la cotización es personalizada y sin costo, pide los datos que falten y avisa que un asesor de Online Salud va a preparar la cotización.
+Ante una pregunta de precio, explica que la cotización es personalizada y sin costo, pide los datos que falten y avisa que un asesor de ON BROKER va a preparar la cotización.
 
 Los valores que puedan aparecer en otros documentos son internos o históricos y no deben informarse.`,
   },

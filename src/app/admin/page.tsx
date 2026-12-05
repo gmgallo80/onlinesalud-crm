@@ -32,7 +32,7 @@ export default async function DashboardPage({
     return (
       <div className="space-y-6">
         {forbidden}
-        <PageHeader title={`Hola, ${session.fullName.split(" ")[0]}`} description="Online Salud CRM" />
+        <PageHeader title={`Hola, ${session.fullName.split(" ")[0]}`} description="ON BROKER CRM" />
         <p className="text-sm text-muted-foreground">
           Configurá DATABASE_URL y corré las migraciones y el seed para ver el panel.
         </p>

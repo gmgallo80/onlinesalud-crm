@@ -1,4 +1,4 @@
-# Plantillas de WhatsApp — Online Salud
+# Plantillas de WhatsApp — ON BROKER
 
 Fuera de la ventana de 24 h (cuando el cliente no escribió en el último día) WhatsApp solo
 permite enviar **plantillas aprobadas por Meta**. El CRM trae cuatro, definidas en
@@ -37,7 +37,7 @@ Los valores salen de la oportunidad: `nombre` del contacto, `prepaga` y `plan` d
 
 **os_primer_contacto**
 
-> Hola, {{nombre}}. Te escribimos de Online Salud por tu consulta sobre planes de salud.
+> Hola, {{nombre}}. Te escribimos de ON BROKER por tu consulta sobre planes de salud.
 >
 > ¿Te parece si te pasamos opciones y valores por acá?
 

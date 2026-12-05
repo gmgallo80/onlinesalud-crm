@@ -15,8 +15,8 @@ type BrandLogoProps = {
 };
 
 const LOGO_SRC: Record<BrandLogoVariant, string> = {
-  light: "/brand/onlinesalud-logo-light.svg",
-  dark: "/brand/onlinesalud-logo-dark.svg",
+  light: "/brand/onbroker-logo-light.svg",
+  dark: "/brand/onbroker-logo-dark.svg",
 };
 
 /** Asset intrinsic size (220×40). Always preserve aspect-ratio. */
@@ -31,7 +31,7 @@ export function BrandLogo({
   return (
     <Image
       src={LOGO_SRC[variant]}
-      alt="Online Salud"
+      alt="ON BROKER"
       unoptimized
       width={LOGO_WIDTH}
       height={LOGO_HEIGHT}

@@ -134,17 +134,17 @@ export function AgendaCard({ item, showAssignee = true }: { item: AgendaCardItem
 }
 
 export const RESULT_MESSAGES: Record<string, { ok: boolean; text: string }> = {
-  CONNECTED: { ok: true, text: "Google Calendar conectado. Las citas confirmadas se copiarán al calendario «Online Salud CRM»." },
+  CONNECTED: { ok: true, text: "Google Calendar conectado. Las citas confirmadas se copiarán al calendario «ON BROKER CRM»." },
   FREEBUSY_ENABLED: { ok: true, text: "Listo: el CRM podrá consultar si estás libre u ocupado, sin ver tus eventos." },
   CANCELLED: { ok: false, text: "Cancelaste la autorización en Google. No se conectó nada." },
   INVALID_STATE: { ok: false, text: "El intento de conexión venció o no corresponde a tu sesión. Volvé a intentarlo." },
-  WRONG_DOMAIN: { ok: false, text: "Solo se pueden conectar cuentas de Google Workspace del dominio de Online Salud." },
+  WRONG_DOMAIN: { ok: false, text: "Solo se pueden conectar cuentas de Google Workspace del dominio de ON BROKER." },
   UNVERIFIED_EMAIL: { ok: false, text: "La cuenta de Google no tiene el email verificado." },
-  EMAIL_MISMATCH: { ok: false, text: "La cuenta de Google elegida no es la tuya. Iniciá sesión en Google con tu cuenta de Online Salud." },
+  EMAIL_MISMATCH: { ok: false, text: "La cuenta de Google elegida no es la tuya. Iniciá sesión en Google con tu cuenta de ON BROKER." },
   ACCOUNT_TAKEN: { ok: false, text: "Esa cuenta de Google ya está conectada a otro usuario del CRM." },
   OTHER_ACCOUNT: { ok: false, text: "Ya tenés otra cuenta de Google conectada. Desconectala antes de usar una distinta." },
   MISSING_SCOPE: { ok: false, text: "No se otorgó el permiso necesario en Google. Volvé a conectar y aceptá el permiso solicitado." },
-  NO_REFRESH_TOKEN: { ok: false, text: "Google no entregó un acceso permanente. Quitá el acceso a «Online Salud CRM» en tu cuenta de Google y volvé a conectar." },
+  NO_REFRESH_TOKEN: { ok: false, text: "Google no entregó un acceso permanente. Quitá el acceso a «ON BROKER CRM» en tu cuenta de Google y volvé a conectar." },
   NOT_CONNECTED: { ok: false, text: "Primero conectá tu cuenta de Google." },
   TOO_MANY_ATTEMPTS: { ok: false, text: "Demasiados intentos seguidos. Esperá unos minutos." },
   NOT_CONFIGURED: { ok: false, text: "Google Calendar todavía no está configurado en este servidor." },

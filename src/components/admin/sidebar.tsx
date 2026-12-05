@@ -25,7 +25,7 @@ export function AdminSidebar({ role, onNavigate }: AdminSidebarProps) {
   return (
     <aside className="flex h-full w-60 max-w-[85vw] shrink-0 flex-col border-r border-slate-200 bg-white text-slate-700">
       <div className="flex h-24 items-center justify-between gap-2 border-b border-slate-100 px-5">
-        <Link href="/admin" className="min-w-0" onClick={onNavigate} aria-label="Online Salud CRM">
+        <Link href="/admin" className="min-w-0" onClick={onNavigate} aria-label="ON BROKER CRM">
           <BrandLogo variant="dark" className="!h-20 w-auto" />
         </Link>
         {onNavigate ? (
@@ -74,7 +74,7 @@ export function AdminSidebar({ role, onNavigate }: AdminSidebarProps) {
         <p className="text-xs text-slate-500">
           {isAgent(role)
             ? "Tus relaciones, tus oportunidades"
-            : "Online Salud · Ventas"}
+            : "ON BROKER · Ventas"}
         </p>
       </div>
     </aside>

@@ -1,8 +1,9 @@
-# Marca Online Salud
+# Marca ON BROKER
 
-- `onlinesalud-logo-dark.svg`: para fondos claros.
-- `onlinesalud-logo-light.svg`: para fondos oscuros.
+- `onbroker-logo-dark.svg`: para fondos claros.
+- `onbroker-logo-light.svg`: para fondos oscuros.
+- `icon.svg`: favicon.
 
-Ícono (cruz blanca sobre cuadrado verde azulado `#0e7c7b`) y paleta tomados de la intranet
-(`gmgallo80/onlinesalud`, `theme/style.css`). Si hay un logo oficial, reemplazá estos archivos
-manteniendo los nombres.
+Logo ("ON" en bloque verde azulado `#0e7c7b` + "BROKER") y paleta tomados de la intranet
+(`gmgallo80/onlinesalud`, `public/assets/style.css`). Si hay un logo oficial, reemplazá estos
+archivos manteniendo los nombres.

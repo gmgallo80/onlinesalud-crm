@@ -83,7 +83,7 @@ describe.runIf(run)("commercial agenda + Google Calendar (simulated)", () => {
     date: day(5),
     startTime: "10:00",
     endTime: "11:00",
-    location: "Oficina Online Salud",
+    location: "Oficina ON BROKER",
     notes: "NOTA-INTERNA-SECRETA comisión 3%",
     contactId,
     leadId: leadA,

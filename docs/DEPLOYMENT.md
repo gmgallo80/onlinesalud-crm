@@ -1,4 +1,4 @@
-# Deploy — Online Salud CRM (Plesk)
+# Deploy — ON BROKER CRM (Plesk)
 
 El deploy es **manual**, desde Git en el panel de Plesk, igual que el CRM de crecer: Node 24 con
 Passenger, entrypoint `app.js`. Ningún paso imprime secretos.

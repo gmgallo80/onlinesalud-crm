@@ -48,7 +48,7 @@ describe.runIf(run)("leads list ownership integration", () => {
     if (!org) {
       [org] = await db
         .insert(organizations)
-        .values({ name: "Online Salud Test", slug: env.NEXT_PUBLIC_ORG_SLUG })
+        .values({ name: "ON BROKER Test", slug: env.NEXT_PUBLIC_ORG_SLUG })
         .returning();
     }
     orgId = org.id;

@@ -138,11 +138,12 @@ export default async function SettingsPage() {
         description="Organización, catálogo, textos, integraciones y estado del sistema."
       />
 
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {[
           { href: "/admin/settings/prepagas", title: "Prepagas y planes", text: "Catálogo que usan las cotizaciones y los reportes." },
           { href: "/admin/settings/emails", title: "Plantillas de email", text: "Textos con variables para cotización, documentación y seguimiento." },
           { href: "/admin/settings/etapas", title: "Etapas del pipeline", text: "Nombres de las etapas que ve el equipo." },
+          { href: "/admin/settings/etiquetas", title: "Etiquetas de contactos", text: "Grupos y etiquetas para clasificar y filtrar contactos." },
         ].map((c) => (
           <Link key={c.href} href={c.href} className="rounded-xl border border-border bg-white p-4 hover:border-brand">
             <p className="font-medium text-zinc-900">{c.title}</p>
@@ -168,7 +169,7 @@ export default async function SettingsPage() {
             </CardHeader>
             <CardContent className="space-y-3 text-sm">
               <SettingsRow label="Nombre">
-                {org?.name ?? "Online Salud (demo)"}
+                {org?.name ?? "ON BROKER (demo)"}
               </SettingsRow>
               <SettingsRow label="Slug">
                 {org?.slug ?? env.NEXT_PUBLIC_ORG_SLUG}

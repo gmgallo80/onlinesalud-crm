@@ -59,7 +59,7 @@ describe("knowledge retriever", () => {
       {
         id: "1",
         organizationId: "org-a",
-        title: "Horarios Online Salud",
+        title: "Horarios ON BROKER",
         body: "Atendemos CABA y GBA",
         status: "ACTIVE",
       },

@@ -1,5 +1,5 @@
 /**
- * Converts the Online Salud intranet markdown (repo gmgallo80/onlinesalud,
+ * Converts the ON BROKER intranet markdown (repo gmgallo80/onlinesalud,
  * folder `content/`) into knowledge base document definitions.
  *
  * Only customer-safe sections are taken (FAQ, prepagas, documentación,

@@ -782,7 +782,7 @@ async function finalizeAssistantOutbound(
     aiReplyLooksLikeForbiddenPrice(reply)
   ) {
     reply =
-      "Gracias por la consulta. El valor depende de las edades, del tipo de ingreso y del plan: un asesor de Online Salud te va a preparar una cotización personalizada.";
+      "Gracias por la consulta. El valor depende de las edades, del tipo de ingreso y del plan: un asesor de ON BROKER te va a preparar una cotización personalizada.";
     await db
       .update(conversations)
       .set({

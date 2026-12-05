@@ -1,5 +1,5 @@
 /**
- * Configurable deterministic replies for the Online Salud closed-scope Assistant.
+ * Configurable deterministic replies for the ON BROKER closed-scope Assistant.
  * No LLM. Edit here or override via org settings later.
  */
 
@@ -22,33 +22,33 @@ export type DeterministicReplyCatalog = {
 
 export const DEFAULT_DETERMINISTIC_REPLIES: DeterministicReplyCatalog = {
   outOfScope:
-    "Soy el asistente virtual de Online Salud. Puedo ayudarte a conocer planes de medicina prepaga y a pedir una cotización. ¿En qué te ayudamos?",
+    "Soy el asistente virtual de ON BROKER. Puedo ayudarte a conocer planes de medicina prepaga y a pedir una cotización. ¿En qué te ayudamos?",
   image:
-    "Recibimos tu imagen. El asistente virtual no analiza imágenes. Un asesor de Online Salud va a revisarla.",
+    "Recibimos tu imagen. El asistente virtual no analiza imágenes. Un asesor de ON BROKER va a revisarla.",
   document:
-    "Recibimos el archivo. Un asesor de Online Salud va a revisarlo.",
+    "Recibimos el archivo. Un asesor de ON BROKER va a revisarlo.",
   audio:
-    "Recibimos tu audio. Un asesor de Online Salud lo va a escuchar y seguir con tu consulta.",
+    "Recibimos tu audio. Un asesor de ON BROKER lo va a escuchar y seguir con tu consulta.",
   video:
-    "Recibimos tu video. Un asesor de Online Salud va a revisarlo.",
+    "Recibimos tu video. Un asesor de ON BROKER va a revisarlo.",
   sticker:
-    "Recibimos tu imagen. El asistente virtual no analiza imágenes. Un asesor de Online Salud va a revisarla.",
+    "Recibimos tu imagen. El asistente virtual no analiza imágenes. Un asesor de ON BROKER va a revisarla.",
   location:
-    "Recibimos tu ubicación. Un asesor de Online Salud va a seguir con tu consulta.",
+    "Recibimos tu ubicación. Un asesor de ON BROKER va a seguir con tu consulta.",
   contacts:
-    "Recibimos el contacto. Un asesor de Online Salud va a revisarlo.",
+    "Recibimos el contacto. Un asesor de ON BROKER va a revisarlo.",
   unsupportedMedia:
-    "Recibimos tu mensaje. Un asesor de Online Salud va a seguir con tu consulta.",
+    "Recibimos tu mensaje. Un asesor de ON BROKER va a seguir con tu consulta.",
   empty:
     "¿En qué te podemos ayudar con tu plan de salud?",
   handoffGeneric:
-    "Gracias. Un asesor de Online Salud va a revisar tu consulta y te va a contactar.",
+    "Gracias. Un asesor de ON BROKER va a revisar tu consulta y te va a contactar.",
   promptInjection:
-    "Soy el asistente virtual de Online Salud. Puedo ayudarte a conocer planes de medicina prepaga y a pedir una cotización. ¿En qué te ayudamos?",
+    "Soy el asistente virtual de ON BROKER. Puedo ayudarte a conocer planes de medicina prepaga y a pedir una cotización. ¿En qué te ayudamos?",
   handoffHealth:
-    "Gracias por contarnos. Las consultas sobre salud las revisa personalmente un asesor de Online Salud, que te va a contactar para orientarte. No hace falta que envíes más detalles por este medio.",
+    "Gracias por contarnos. Las consultas sobre salud las revisa personalmente un asesor de ON BROKER, que te va a contactar para orientarte. No hace falta que envíes más detalles por este medio.",
   handoffExistingClient:
-    "Gracias. Un asesor de Online Salud va a revisar tu consulta de servicio y te va a contactar.",
+    "Gracias. Un asesor de ON BROKER va a revisar tu consulta de servicio y te va a contactar.",
 };
 
 let catalog: DeterministicReplyCatalog = { ...DEFAULT_DETERMINISTIC_REPLIES };

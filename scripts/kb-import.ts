@@ -1,5 +1,5 @@
 /**
- * CLI: Online Salud knowledge base importer.
+ * CLI: ON BROKER knowledge base importer.
  *
  *   npm run kb:import              # dry-run (no DB writes)
  *   npm run kb:import -- --execute # create DRAFT docs for org slug=onlinesalud

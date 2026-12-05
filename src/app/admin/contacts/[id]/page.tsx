@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { notFound } from "next/navigation";
 import { Phone, Mail, ArrowLeft, Target, MessageCircle, FileText, CalendarDays, ArrowUpRight } from "lucide-react";
 import { requireAuth } from "@/lib/auth/require-auth";
-import { canViewAllLeads } from "@/lib/auth/policies";
+import { canManageLeads, canViewAllLeads } from "@/lib/auth/policies";
 import { contactViewer, contactOverview, listContactDocuments, ContactAccessError } from "@/services/contact-workspace";
 import { displayName, displayPhone } from "@/lib/utils";
 import { formatDate, formatDateTime } from "@/lib/datetime";
@@ -13,6 +13,8 @@ import { LinkedAppointments } from "@/features/agenda/linked-appointments";
 import { listLinkedAppointments } from "@/services/agenda-queries";
 import { getStageLabels } from "@/services/stage-labels";
 import { db } from "@/db";
+import { ContactTagsEditor } from "@/features/contact-tags/contact-tags-editor";
+import { listTagCatalog, listTagsForContacts } from "@/services/contact-tags";
 
 const tabs = { resumen: "Resumen", oportunidades: "Oportunidades", agenda: "Agenda", conversaciones: "Conversaciones", documentos: "Documentos" };
 const panel = "rounded-xl border border-slate-200 bg-white p-5 sm:p-6";
@@ -25,7 +27,12 @@ export default async function ContactPage({ params, searchParams }: { params: Pr
   const tab = requested && requested in tabs ? requested as keyof typeof tabs : "resumen";
   const data = await contactOverview(viewer, id).catch(err => { if (err instanceof ContactAccessError) notFound(); throw err; });
   const { contact, opportunities, chats, recentNotes, upcoming } = data;
-  const stageLabels = await getStageLabels(db, viewer.organizationId);
+  const [stageLabels, tagCatalog, tagMap] = await Promise.all([
+    getStageLabels(db, viewer.organizationId),
+    listTagCatalog(db, viewer.organizationId),
+    listTagsForContacts(db, viewer.organizationId, [id]),
+  ]);
+  const contactTagList = tagMap.get(id) ?? [];
   const documents = tab === "documentos" ? await listContactDocuments(viewer, id) : [];
   const agenda = tab === "agenda" ? await listLinkedAppointments(viewer, { contactId: id }) : null;
   const name = displayName(contact.firstName, contact.lastName);
@@ -41,11 +48,13 @@ export default async function ContactPage({ params, searchParams }: { params: Pr
   return <div className="mx-auto max-w-7xl space-y-5">
     <Link href="/admin/contacts" className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-teal-700"><ArrowLeft className="size-4" /> Contactos</Link>
     <header className={`${panel} border-t-4 border-t-teal-600`}>
-      <div className="flex flex-wrap items-center justify-between gap-5"><div className="flex min-w-0 items-center gap-4"><span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-teal-100 text-xl font-semibold text-teal-800">{name.slice(0, 1).toUpperCase()}</span><div className="min-w-0"><p className="text-xs font-semibold uppercase tracking-wider text-teal-700">Ficha de contacto</p><h1 className="mt-1 break-words text-2xl font-bold text-slate-900">{name}</h1><p className="mt-1 text-sm text-slate-500">Una persona, toda su relación con Online Salud.</p></div></div>
+      <div className="flex flex-wrap items-center justify-between gap-5"><div className="flex min-w-0 items-center gap-4"><span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-teal-100 text-xl font-semibold text-teal-800">{name.slice(0, 1).toUpperCase()}</span><div className="min-w-0"><p className="text-xs font-semibold uppercase tracking-wider text-teal-700">Ficha de contacto</p><h1 className="mt-1 break-words text-2xl font-bold text-slate-900">{name}</h1><p className="mt-1 text-sm text-slate-500">Una persona, toda su relación con ON BROKER.</p></div></div>
       <div className="flex flex-wrap gap-2"><a className="inline-flex items-center gap-2 rounded-lg bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white" href={`https://wa.me/${contact.phone.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer"><MessageCircle className="size-4" /> WhatsApp</a><a className="rounded-lg border px-3 py-2.5 text-sm" href={`tel:${contact.phone}`}>Llamar</a>{contact.email && <a className="rounded-lg border px-3 py-2.5 text-sm" href={`mailto:${contact.email}`}>Email</a>}</div></div>
     </header>
     <div className="grid min-w-0 gap-5 xl:grid-cols-[260px_minmax(0,1fr)]">
       <aside className="space-y-4"><section className={panel}><h2 className="mb-5 font-semibold text-slate-900">Datos del contacto</h2><dl className="space-y-5 text-sm"><div><dt className="mb-1 flex items-center gap-2 text-slate-500"><Phone className="size-4" /> Teléfono</dt><dd className="break-all font-medium">{displayPhone(contact.phone)}</dd></div><div><dt className="mb-1 flex items-center gap-2 text-slate-500"><Mail className="size-4" /> Email</dt><dd className="break-all">{contact.email || "Sin registrar"}</dd></div><div><dt className="mb-1 text-slate-500">Contacto desde</dt><dd>{formatDate(contact.createdAt)}</dd></div></dl></section>
+        <ContactTagsEditor contactId={id} canEdit={canManageLeads(viewer.role)} assigned={contactTagList.map(t => ({ id: t.id, name: t.name, color: t.color, groupName: t.groupName }))}
+          groups={tagCatalog.map(g => ({ id: g.id, name: g.name, isExclusive: g.isExclusive, tags: g.tags.map(t => ({ id: t.id, name: t.name, color: t.color, isActive: t.isActive })) }))} />
         <section className="rounded-xl bg-teal-800 p-5 text-white"><p className="text-sm text-teal-100">Relación comercial visible</p><p className="mt-2 text-3xl font-semibold">{opportunities.length}</p><p className="text-sm text-teal-100">oportunidades registradas</p><p className="mt-4 border-t border-white/20 pt-3 text-xs text-teal-100">El vendedor se define en cada oportunidad.</p></section>
       </aside>
       <div className="min-w-0 space-y-5"><nav aria-label="Secciones del contacto" className="flex gap-1 overflow-x-auto rounded-xl border border-slate-200 bg-white p-1.5">{Object.entries(tabs).map(([key, label]) => <Link key={key} href={`/admin/contacts/${id}?tab=${key}`} aria-current={tab === key ? "page" : undefined} className={`shrink-0 rounded-lg px-4 py-2.5 text-sm font-medium ${tab === key ? "bg-teal-50 text-teal-800" : "text-slate-500 hover:bg-slate-50"}`}>{label}</Link>)}</nav>

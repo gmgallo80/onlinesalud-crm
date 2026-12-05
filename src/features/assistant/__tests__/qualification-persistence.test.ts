@@ -365,7 +365,7 @@ describe("qualification short answers + merge", () => {
     expect(advance?.needsHuman).toBe(true);
     expect(advance?.reason).toBe("QUOTE_QUALIFIED");
     expect(advance?.awaitingField).toBeNull();
-    expect(advance?.replyText).toMatch(/asesor de Online Salud/i);
+    expect(advance?.replyText).toMatch(/asesor de ON BROKER/i);
     expect(advance?.replyText).not.toMatch(/\$\s?\d|en \d+ minutos/i);
   });
 
@@ -427,7 +427,7 @@ describe("qualification short answers + merge", () => {
     expect(t5.policy.action).toBe("HANDOFF");
     expect(t5.policy.reason).toBe("QUOTE_QUALIFIED");
     expect(t5.handoff.reason).toBe("QUOTE_QUALIFIED");
-    expect(t5.reply.text ?? "").toMatch(/asesor de Online Salud/i);
+    expect(t5.reply.text ?? "").toMatch(/asesor de ON BROKER/i);
   });
 
   it("price safety: no inventa precio aunque lo pidan", () => {

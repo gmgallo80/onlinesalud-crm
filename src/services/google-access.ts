@@ -78,7 +78,7 @@ export async function markNeedsReconnect(db: DbClient, connectionId: string, mes
 export async function markCalendarMissing(db: DbClient, connectionId: string, now: Date): Promise<void> {
   await db
     .update(gcc)
-    .set({ calendarState: "MISSING", syncToken: null, lastError: "El calendario Online Salud CRM ya no existe en Google.", updatedAt: now })
+    .set({ calendarState: "MISSING", syncToken: null, lastError: "El calendario ON BROKER CRM ya no existe en Google.", updatedAt: now })
     .where(eq(gcc.id, connectionId));
   await recomputeForConnection(db, connectionId);
 }

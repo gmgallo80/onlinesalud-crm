@@ -41,7 +41,7 @@ export class MockAIProvider implements AIProvider {
       content = FAQ_SNIPPETS[intent];
     } else if (/hola|buenas|buen d[ií]a/.test(text.toLowerCase())) {
       content =
-        "Hola, soy el asistente virtual de Online Salud. Te ayudo a conocer planes de prepaga y a pedir una cotización. ¿Para quiénes sería el plan?";
+        "Hola, soy el asistente virtual de ON BROKER. Te ayudo a conocer planes de prepaga y a pedir una cotización. ¿Para quiénes sería el plan?";
     } else {
       content =
         "Gracias por tu mensaje. Para orientarte mejor necesito las edades de quienes se van a cubrir, tu tipo de ingreso y tu zona. Si preferís, un asesor te contacta en horario comercial.";

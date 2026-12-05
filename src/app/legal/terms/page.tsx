@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Términos y condiciones",
-  description: "Términos y condiciones de uso de los canales de Online Salud.",
+  description: "Términos y condiciones de uso de los canales de ON BROKER.",
 };
 
 export default function TermsPage() {
@@ -14,7 +14,7 @@ export default function TermsPage() {
         <section>
           <h2 className="text-lg font-semibold text-foreground">1. Servicio</h2>
           <p>
-            Online Salud asesora sobre planes de medicina prepaga y gestiona solicitudes de alta ante las prepagas.
+            ON BROKER asesora sobre planes de medicina prepaga y gestiona solicitudes de alta ante las prepagas.
             Las cotizaciones son orientativas: los valores, coberturas y la aceptación del alta los define cada
             prepaga.
           </p>
@@ -35,7 +35,7 @@ export default function TermsPage() {
         </section>
         <section>
           <h2 className="text-lg font-semibold text-foreground">4. Cambios</h2>
-          <p>Online Salud puede actualizar estos términos; la versión vigente es la publicada en esta página.</p>
+          <p>ON BROKER puede actualizar estos términos; la versión vigente es la publicada en esta página.</p>
         </section>
       </div>
     </main>

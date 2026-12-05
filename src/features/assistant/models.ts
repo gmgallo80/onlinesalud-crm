@@ -33,7 +33,7 @@ export function isBannedModel(modelId: string): boolean {
 export function assertModelAllowed(modelId: string): void {
   if (isBannedModel(modelId)) {
     throw new Error(
-      `Model "${modelId}" is excluded from the Online Salud Assistant (no GPT-5.4 flagship / no expensive escalation).`
+      `Model "${modelId}" is excluded from the ON BROKER Assistant (no GPT-5.4 flagship / no expensive escalation).`
     );
   }
 }
