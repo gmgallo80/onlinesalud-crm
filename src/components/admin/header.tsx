@@ -1,6 +1,9 @@
 "use client";
 
-import { Menu, Search } from "lucide-react";
+import { Menu } from "lucide-react";
+
+import { GlobalSearch } from "@/components/admin/global-search";
+import { PresencePing } from "@/components/admin/presence-ping";
 
 import { LogoutButton } from "@/components/admin/logout-button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -42,11 +45,8 @@ export function AdminHeader({ user, onMenuClick }: AdminHeaderProps) {
         <p className="truncate text-sm font-medium text-zinc-900 md:hidden">
           ON BROKER CRM
         </p>
-        <form action="/admin/contacts" className="hidden items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 md:flex">
-          <Search className="size-4 text-slate-400" aria-hidden="true" />
-          <input name="q" aria-label="Buscar contactos" placeholder="Buscar nombre, teléfono o email" maxLength={100} className="w-48 bg-transparent text-sm outline-none lg:w-64" />
-          <button className="text-xs font-medium text-sky-700">Buscar</button>
-        </form>
+        <GlobalSearch />
+        <PresencePing />
       </div>
 
       <div className="flex shrink-0 items-center gap-2 sm:gap-3">

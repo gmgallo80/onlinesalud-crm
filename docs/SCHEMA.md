@@ -18,6 +18,8 @@ de la sesión. Producción opera con una sola organización (`onlinesalud`).
 | `contact_tag_groups` | Grupos de etiquetas (color, orden, "opción única" = una etiqueta por contacto). |
 | `contact_tags` | Etiquetas de un grupo (color propio o el del grupo; desactivables). |
 | `contact_tag_assignments` | Etiquetas de cada contacto (PK contacto + etiqueta). |
+| `sales` | Una venta por oportunidad ganada: contrato, cuotas, comisión, cobro y liquidación. |
+| `user_activity_days` | Actividad de conexión por usuario y día (primera, última, minutos activos). |
 | `leads` | **Oportunidad** de un contacto. Ver abajo. |
 | `lead_health_notes` | Preexistencias / notas de salud, **una por oportunidad**. Acceso restringido (`view_health_data`); nunca se lee para la IA, listas ni exportaciones. |
 | `health_providers` / `health_plans` | Catálogo editable de prepagas y planes (slug único por organización, nombre de plan único por prepaga). |
@@ -67,3 +69,12 @@ de la sesión. Producción opera con una sola organización (`onlinesalud`).
 
 `activities_appointment_idx` (expresión sobre `metadata->>'appointmentId'`) está escrito a mano al
 final de `0000_init.sql` porque el schema de Drizzle no lo puede describir.
+
+### Agregados en `0002_sales_operations`
+
+- `leads`: datos del titular y del pagador (`holder_*`, `payer_*`), `admin_comment`, `responded`,
+  `interested`, `first_opened_at` (sin abrir = NUEVO), `first_action_at` (tiempo de gestión),
+  `archived_at` / `archived_reason` (cementerio).
+- `lead_health_notes`: `weight_kg`, `height_cm`, `last_menstruation_date` (dato de salud, restringido).
+- `users.commission_pct`: % de comisión propio del vendedor.
+- Settings: `commission_settings`, `inactivity_rules`, `lead_sources`.

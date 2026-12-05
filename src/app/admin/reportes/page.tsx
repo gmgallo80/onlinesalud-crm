@@ -13,13 +13,16 @@ import { listProvidersWithPlans } from "@/services/health-providers";
 import { listAssignableUsers } from "@/services/ownership";
 import { loadSalesReport } from "@/services/sales-reports";
 import { getStageLabels } from "@/services/stage-labels";
+import { OpsReportView } from "@/features/reports/ops-report-view";
+import { formatDateKey } from "@/lib/datetime";
+import { loadActivityDay, loadOpsReport } from "@/services/ops-reports";
 
 const UUID = /^[0-9a-f-]{36}$/i;
 
 export default async function ReportsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ period?: string; vendedor?: string; prepaga?: string }>;
+  searchParams: Promise<{ period?: string; vendedor?: string; prepaga?: string; dia?: string }>;
 }) {
   const session = await requireAuth();
   const params = await searchParams;
@@ -37,11 +40,15 @@ export default async function ReportsPage({
   const sellerId = all && params.vendedor && (params.vendedor === "none" || UUID.test(params.vendedor)) ? params.vendedor : null;
   const providerId = params.prepaga && UUID.test(params.prepaga) ? params.prepaga : null;
 
-  const [report, stageLabels, providers, sellers] = await Promise.all([
-    loadSalesReport(db, { orgId: org.id, role: session.role, dbUserId, sellerId, providerId }, { ...range, timeZone }),
+  const activityDay = params.dia && /^\d{4}-\d{2}-\d{2}$/.test(params.dia) ? params.dia : formatDateKey(new Date(), timeZone);
+  const scope = { orgId: org.id, role: session.role, dbUserId, sellerId, providerId };
+  const [report, stageLabels, providers, sellers, ops, activity] = await Promise.all([
+    loadSalesReport(db, scope, { ...range, timeZone }),
     getStageLabels(db, org.id),
     listProvidersWithPlans(db, org.id),
     all ? listAssignableUsers(db, org.id) : Promise.resolve([]),
+    loadOpsReport(db, scope, { ...range, timeZone }),
+    loadActivityDay(db, scope, activityDay),
   ]);
 
   const exportParams = new URLSearchParams();
@@ -89,6 +96,8 @@ export default async function ReportsPage({
         </form>
       </div>
       <SalesReportView report={report} stageLabels={stageLabels} />
+      <h2 className="pt-2 text-lg font-semibold">Operación del equipo</h2>
+      <OpsReportView ops={ops} activity={activity} activityDay={activityDay} />
     </div>
   );
 }

@@ -41,6 +41,23 @@ CRM para la venta de medicina prepaga de **ON BROKER**, construido a partir del 
 - Tareas automáticas al entrar a Cotizado / Documentación / Enviado / Alta
   ([`TASK_AUTOMATIONS.md`](./TASK_AUTOMATIONS.md)).
 - Formulario web: `POST /api/leads/public`.
+- **Ventas y comisiones** (05/12/2026, inspirado en Afilia): cada oportunidad que pasa a Alta aprobada
+  crea su venta (`/admin/ventas`): cuotas, vigencia, N° de afiliado, 1ra cuota, comisión (% del vendedor
+  o general, editable por venta; Configuración → Comisiones), cobro y período, liquidación. Si la
+  oportunidad sale de Alta, la venta queda Anulada.
+- **Datos del titular y pagador** en la oportunidad; peso/altura/IMC/FUM con las preexistencias
+  (restringido). Comentario al administrador.
+- **Inactividad y Cementerio**: Contactado/Cotizado sin movimiento → Perdido "No respondió"
+  (columna Nunca respondieron); Perdidos → Cementerio después de N días (Configuración → Reglas de
+  inactividad). Se aplica al abrir tablero/listas (cada 10 min). `/admin/cementerio` reactiva.
+- **Tablero**: columnas Nunca respondieron y Descartados, marcas NUEVO / Respondió / Interesado /
+  cápitas / sin plan / próxima acción, filtros (vendedor, fuente, situación, residencia, cápitas,
+  fecha, acción), export CSV, refresco cada 30 s con aviso sonoro opcional.
+- **Inicio del día**: en el tablero, para hoy, atrasadas, cierres del mes, abiertas sin acción y mensajes.
+- **Reportes → Operación**: tiempo de gestión, descartes por motivo y vendedor, liquidación,
+  actividad de conexión (heartbeat `/api/admin/presence`).
+- **Fuentes de prospectos**: webhook por fuente con clave (`docs/LEAD_SOURCES.md`).
+- **Buscador global** (Ctrl/⌘ K) de contactos y oportunidades.
 - **Etiquetas de contactos:** grupos y etiquetas en Configuración → Etiquetas (ADMIN/MANAGER);
   cualquier usuario con acceso al contacto y permiso comercial las asigna desde la ficha; filtro
   por etiqueta en Contactos. Migración `0001_contact_tags_onbroker` (también renombra a ON BROKER

@@ -57,6 +57,7 @@ export async function listLeadsForViewer(
   const conditions: SQL[] = [
     eq(leads.organizationId, input.orgId),
     eq(leads.commercialClassification, "LEAD"),
+    isNull(leads.archivedAt),
   ];
 
   const ownership = leadOwnershipCondition(input.role, input.dbUserId);

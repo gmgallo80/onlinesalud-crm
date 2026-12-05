@@ -1,3 +1,4 @@
+import { applyInactivityRules } from "@/services/inactivity";
 import Link from "next/link";
 import { Users } from "lucide-react";
 
@@ -65,6 +66,7 @@ export default async function LeadsPage({ searchParams }: LeadsPageProps) {
 
   if (isDbConfigured()) {
     try {
+      await applyInactivityRules(db, orgId).catch(() => undefined);
       if (canAssign) {
         assignable = await listAssignableUsers(db, orgId);
       }

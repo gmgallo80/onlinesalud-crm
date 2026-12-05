@@ -145,12 +145,12 @@ export async function loadHomeCounters(db: DbClient, scope: ReportScope, now: Da
   const byStage = await db
     .select({ stage: leads.stage, c: count() })
     .from(leads)
-    .where(and(...base, inArray(leads.stage, open)))
+    .where(and(...base, inArray(leads.stage, open), isNull(leads.archivedAt)))
     .groupBy(leads.stage);
   const [unassigned] = await db
     .select({ c: count() })
     .from(leads)
-    .where(and(...base, inArray(leads.stage, open), isNull(leads.assignedToId)));
+    .where(and(...base, inArray(leads.stage, open), isNull(leads.assignedToId), isNull(leads.archivedAt)));
 
   const dayEnd = new Date(now.getTime() + 24 * 3600_000);
   const taskScope: SQL[] = [eq(tasks.organizationId, scope.orgId), inArray(tasks.status, ["PENDING", "IN_PROGRESS"])];

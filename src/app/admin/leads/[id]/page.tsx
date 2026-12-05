@@ -32,6 +32,11 @@ import {
   QuoteForm,
 } from "@/features/leads/health-plan-forms";
 import { StageChangeControl } from "@/features/leads/stage-change-control";
+import { AdminCommentForm, HolderDataForm, LeadFlagsControl } from "@/features/leads/holder-forms";
+import { SALE_STATUS_LABELS, isSaleStatus } from "@/features/sales/constants";
+import { getSaleByLead } from "@/services/sales";
+import { formatDuration } from "@/services/ops-reports";
+import { ArchiveButton, ReactivateButton } from "@/features/cementerio/lead-archive-buttons";
 import { summarizeFamilyGroup } from "@/features/leads/family-group";
 import { EMAIL_TEMPLATE_VARIABLES } from "@/features/email/render";
 import { resolveEmailStatus } from "@/integrations/email";
@@ -122,6 +127,12 @@ export default async function LeadDetailPage({
   const { lead, contact, attribution, activityRows, noteRows, taskItems, assignee } =
     leadRow;
 
+  // NUEVO: the card stays flagged until its seller opens it for the first time.
+  if (!lead.firstOpenedAt && dbUserId && lead.assignedToId === dbUserId) {
+    await db.update(leads).set({ firstOpenedAt: new Date() }).where(and(eq(leads.id, lead.id), eq(leads.organizationId, orgId))).catch(() => undefined);
+  }
+  const sale = await getSaleByLead(db, orgId, lead.id).catch(() => null);
+
   const [waConversation] = await db
     .select({
       lastCustomerMessageAt: conversations.lastCustomerMessageAt,
@@ -171,7 +182,7 @@ export default async function LeadDetailPage({
   const showHealth = canViewHealthData(session, lead, dbUserId);
   const [healthNote] = showHealth
     ? await db
-        .select({ body: leadHealthNotes.body, hasPreexisting: leadHealthNotes.hasPreexisting, updatedAt: leadHealthNotes.updatedAt })
+        .select({ body: leadHealthNotes.body, hasPreexisting: leadHealthNotes.hasPreexisting, weightKg: leadHealthNotes.weightKg, heightCm: leadHealthNotes.heightCm, lastMenstruationDate: leadHealthNotes.lastMenstruationDate, updatedAt: leadHealthNotes.updatedAt })
         .from(leadHealthNotes)
         .where(and(eq(leadHealthNotes.organizationId, orgId), eq(leadHealthNotes.leadId, lead.id)))
         .limit(1)
@@ -257,6 +268,20 @@ export default async function LeadDetailPage({
         ) : null}
         {lead.stage === "WON" && lead.enrollmentDate ? (
           <Badge variant="outline">Alta: {formatDate(`${lead.enrollmentDate}T12:00:00Z`)}</Badge>
+        ) : null}
+        <Badge variant="outline" title="Desde que entró hasta la primera gestión del vendedor">
+          Tiempo de gestión: {lead.firstActionAt ? formatDuration((lead.firstActionAt.getTime() - lead.createdAt.getTime()) / 60_000) : "sin gestionar"}
+        </Badge>
+        {lead.archivedAt ? <Badge variant="warning">En el cementerio desde {formatDate(lead.archivedAt)}</Badge> : null}
+      </div>
+
+      <div className="flex flex-wrap items-center gap-3">
+        <LeadFlagsControl leadId={lead.id} responded={lead.responded} interested={lead.interested} />
+        {lead.archivedAt ? <ReactivateButton leadId={lead.id} /> : lead.stage !== "WON" ? <ArchiveButton leadId={lead.id} /> : null}
+        {sale ? (
+          <Link href={`/admin/ventas/${sale.id}`} className="inline-flex min-h-9 items-center rounded-full border border-emerald-200 bg-emerald-50 px-3 text-sm font-medium text-emerald-800">
+            Venta · {isSaleStatus(sale.status) ? SALE_STATUS_LABELS[sale.status] : sale.status} →
+          </Link>
         ) : null}
       </div>
 
@@ -475,7 +500,7 @@ export default async function LeadDetailPage({
               <CardContent>
                 <HealthNotesForm
                   leadId={lead.id}
-                  initial={{ body: healthNote?.body ?? "", hasPreexisting: healthNote?.hasPreexisting ?? null }}
+                  initial={{ body: healthNote?.body ?? "", hasPreexisting: healthNote?.hasPreexisting ?? null, weightKg: healthNote?.weightKg ?? null, heightCm: healthNote?.heightCm ?? null, lastMenstruationDate: healthNote?.lastMenstruationDate ?? null }}
                 />
                 {healthNote?.updatedAt ? (
                   <p className="mt-2 text-xs text-muted-foreground">Actualizado {formatDateTime(healthNote.updatedAt)}</p>
@@ -484,6 +509,42 @@ export default async function LeadDetailPage({
             </Card>
           ) : null}
         </div>
+      </div>
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">Datos del titular y pagador</CardTitle>
+            <p className="text-xs text-muted-foreground">Para completar la solicitud de alta. No se envían a la IA.</p>
+          </CardHeader>
+          <CardContent>
+            <HolderDataForm
+              leadId={lead.id}
+              initial={{
+                holderDni: lead.holderDni,
+                holderCuil: lead.holderCuil,
+                holderAddress: lead.holderAddress,
+                holderNationality: lead.holderNationality,
+                holderMaritalStatus: lead.holderMaritalStatus,
+                holderBirthDate: lead.holderBirthDate,
+                holderSex: lead.holderSex,
+                holderContributions: lead.holderContributions,
+                payerIsHolder: lead.payerIsHolder,
+                payerName: lead.payerName,
+                payerEmail: lead.payerEmail,
+                payerCuil: lead.payerCuil,
+              }}
+            />
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">Comentario al administrador</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <AdminCommentForm leadId={lead.id} initial={lead.adminComment} />
+          </CardContent>
+        </Card>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">

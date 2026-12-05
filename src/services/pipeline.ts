@@ -4,6 +4,7 @@ import { stageTaskFor } from "@/features/leads/stage-automations";
 import type { Database } from "@/db";
 import type { LeadStage, LostReason } from "@/types";
 import { logActivity } from "./activities";
+import { cancelSaleForLead, ensureSaleForLead } from "./sales";
 import { recordEvent } from "./tracking";
 import type { TrackingEventType } from "@/types";
 import { formatDateKey } from "@/lib/datetime";
@@ -97,6 +98,12 @@ export async function transitionLeadStage(
         updatedAt: now,
       })
       .where(eq(leads.id, input.leadId));
+
+    if (input.toStage === "WON") {
+      await ensureSaleForLead(tx, { orgId: input.orgId, leadId: input.leadId, actorUserId: input.userId ?? null });
+    } else if (fromStage === "WON") {
+      await cancelSaleForLead(tx, input.orgId, input.leadId);
+    }
 
     await logActivity(tx, {
       organizationId: input.orgId,

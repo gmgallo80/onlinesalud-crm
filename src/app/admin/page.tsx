@@ -14,6 +14,8 @@ import { resolveDbUserId } from "@/lib/auth/resolve-user";
 import { getDefaultOrganization } from "@/lib/org";
 import { loadHomeCounters, loadSalesReport } from "@/services/sales-reports";
 import { getStageLabels } from "@/services/stage-labels";
+import { loadMyDay } from "@/services/my-day";
+import { MyDayPanel } from "@/features/dashboard/my-day";
 import type { LeadStage } from "@/types";
 
 const OPEN: LeadStage[] = ["NEW", "CONTACTED", "QUOTED", "DOCUMENTATION", "SUBMITTED"];
@@ -44,10 +46,11 @@ export default async function DashboardPage({
   const timeZone = org.timezone || "America/Argentina/Buenos_Aires";
   const range = getDashboardDateRange(period ?? "month", timeZone);
   const scope = { orgId: org.id, role: session.role, dbUserId };
-  const [report, counters, stageLabels] = await Promise.all([
+  const [report, counters, stageLabels, myDay] = await Promise.all([
     loadSalesReport(db, scope, { ...range, timeZone }),
     loadHomeCounters(db, scope, new Date()),
     getStageLabels(db, org.id),
+    loadMyDay(db, scope),
   ]);
   const all = canViewAllLeads(session.role);
 
@@ -63,6 +66,8 @@ export default async function DashboardPage({
           <DashboardPeriodSelector />
         </Suspense>
       </div>
+
+      <MyDayPanel day={myDay} stageLabels={stageLabels} />
 
       <SalesKpis report={report} stageLabels={stageLabels} />
 

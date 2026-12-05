@@ -156,6 +156,8 @@ export const users = pgTable(
     passwordHash: text("password_hash"),
     phone: text("phone"),
     role: userRoleEnum("role").notNull().default("AGENT"),
+    /** % de comisión del vendedor; null = el general de la organización. */
+    commissionPct: numeric("commission_pct", { precision: 5, scale: 2 }),
     isActive: boolean("is_active").notNull().default(true),
     isDemo: boolean("is_demo").notNull().default(false),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
@@ -451,12 +453,40 @@ export const leads = pgTable(
     consentAt: timestamp("consent_at", { withTimezone: true }),
     consentVersion: text("consent_version"),
     source: text("source"),
+    // ── Datos del titular para el alta (no van a la IA) ──
+    holderDni: text("holder_dni"),
+    holderCuil: text("holder_cuil"),
+    holderAddress: text("holder_address"),
+    holderNationality: text("holder_nationality"),
+    holderMaritalStatus: text("holder_marital_status"),
+    holderBirthDate: date("holder_birth_date"),
+    /** F | M | X */
+    holderSex: text("holder_sex"),
+    /** Aportes mensuales del titular (ARS). */
+    holderContributions: numeric("holder_contributions", { precision: 14, scale: 2 }),
+    payerIsHolder: boolean("payer_is_holder").notNull().default(true),
+    payerName: text("payer_name"),
+    payerEmail: text("payer_email"),
+    payerCuil: text("payer_cuil"),
+    /** Nota interna para administración (no la ve el cliente). */
+    adminComment: text("admin_comment"),
+    // ── Seguimiento operativo ──
+    responded: boolean("responded").notNull().default(false),
+    interested: boolean("interested").notNull().default(false),
+    /** Primera vez que el vendedor asignado abrió la ficha (sin esto se marca NUEVO). */
+    firstOpenedAt: timestamp("first_opened_at", { withTimezone: true }),
+    /** Primera gestión humana (cambio de etapa, nota, tarea o mensaje). */
+    firstActionAt: timestamp("first_action_at", { withTimezone: true }),
+    /** Cementerio: oportunidad archivada (fuera del tablero y listas). */
+    archivedAt: timestamp("archived_at", { withTimezone: true }),
+    archivedReason: text("archived_reason"),
     isDemo: boolean("is_demo").notNull().default(false),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
     index("leads_org_idx").on(t.organizationId),
+    index("leads_archived_idx").on(t.organizationId, t.archivedAt),
     index("leads_stage_idx").on(t.stage),
     index("leads_assigned_idx").on(t.assignedToId),
     index("leads_campaign_idx").on(t.campaignId),
@@ -1156,6 +1186,9 @@ export const leadHealthNotes = pgTable(
     body: text("body").notNull(),
     /** Only flag the AI qualification may see: "declares preexistences: yes/no". */
     hasPreexisting: boolean("has_preexisting"),
+    weightKg: numeric("weight_kg", { precision: 5, scale: 1 }),
+    heightCm: integer("height_cm"),
+    lastMenstruationDate: date("last_menstruation_date"),
     updatedById: uuid("updated_by_id").references(() => users.id, {
       onDelete: "set null",
     }),

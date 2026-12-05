@@ -287,10 +287,17 @@ export function HealthNotesForm({
   initial,
 }: {
   leadId: string;
-  initial: { body: string; hasPreexisting: boolean | null };
+  initial: { body: string; hasPreexisting: boolean | null; weightKg?: string | null; heightCm?: number | null; lastMenstruationDate?: string | null };
 }) {
   const { pending, run } = useAction();
   const [body, setBody] = useState(initial.body);
+  const [weight, setWeight] = useState(initial.weightKg ?? "");
+  const [height, setHeight] = useState(initial.heightCm != null ? String(initial.heightCm) : "");
+  const [fum, setFum] = useState(initial.lastMenstruationDate ?? "");
+  const w = Number(weight.replace(",", "."));
+  const h = Number(height);
+  const imc = w > 0 && h > 0 ? w / ((h / 100) * (h / 100)) : null;
+  const imcLabel = imc == null ? null : `${imc.toFixed(1)} (${imc < 18.5 ? "bajo peso" : imc < 25 ? "normal" : imc < 30 ? "sobrepeso" : "obesidad"})`;
   const [has, setHas] = useState<string>(initial.hasPreexisting == null ? "" : initial.hasPreexisting ? "yes" : "no");
   return (
     <div className="space-y-3">
@@ -302,6 +309,21 @@ export function HealthNotesForm({
           <option value="yes">Sí</option>
         </select>
       </label>
+      <div className="grid gap-3 sm:grid-cols-3">
+        <label className={labelClass}>
+          Peso (kg)
+          <Input inputMode="decimal" value={weight} onChange={(e) => setWeight(e.target.value)} />
+        </label>
+        <label className={labelClass}>
+          Altura (cm)
+          <Input inputMode="numeric" value={height} onChange={(e) => setHeight(e.target.value)} />
+        </label>
+        <label className={labelClass}>
+          Fecha última menstruación
+          <Input type="date" value={fum} onChange={(e) => setFum(e.target.value)} />
+        </label>
+      </div>
+      {imcLabel ? <p className="text-xs text-muted-foreground">IMC: {imcLabel}</p> : null}
       <label className={labelClass}>
         Detalle (solo lo necesario para la declaración jurada)
         <Textarea rows={3} maxLength={4000} value={body} onChange={(e) => setBody(e.target.value)} />
@@ -311,7 +333,7 @@ export function HealthNotesForm({
         disabled={pending}
         onClick={() =>
           run(
-            () => saveLeadHealthNotes(leadId, { body, hasPreexisting: has === "" ? null : has === "yes" }),
+            () => saveLeadHealthNotes(leadId, { body, hasPreexisting: has === "" ? null : has === "yes", weightKg: weight, heightCm: height, lastMenstruationDate: fum }),
             "Datos de salud guardados"
           )
         }

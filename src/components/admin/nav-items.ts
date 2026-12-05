@@ -10,6 +10,8 @@ import {
   UsersRound,
   ContactRound,
   Target,
+  Receipt,
+  Archive,
 } from "lucide-react";
 
 import {
@@ -69,6 +71,24 @@ export const NAV_ITEMS: NavItem[] = [
     label: "Tablero comercial",
     icon: GitBranch,
     show: (role) => !isAgent(role),
+  },
+  {
+    href: "/admin/ventas",
+    label: "Mis ventas",
+    icon: Receipt,
+    show: (role) => isAgent(role),
+  },
+  {
+    href: "/admin/ventas",
+    label: "Ventas",
+    icon: Receipt,
+    show: (role) => !isAgent(role),
+  },
+  {
+    href: "/admin/cementerio",
+    label: "Cementerio",
+    icon: Archive,
+    show: () => true,
   },
   {
     href: "/admin/inbox",

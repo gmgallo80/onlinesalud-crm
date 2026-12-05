@@ -149,7 +149,7 @@ export async function updateLeadQuote(leadId: string, formData: FormData): Promi
  */
 export async function saveLeadHealthNotes(
   leadId: string,
-  input: { body: string; hasPreexisting: boolean | null }
+  input: { body: string; hasPreexisting: boolean | null; weightKg?: string | null; heightCm?: string | null; lastMenstruationDate?: string | null }
 ): Promise<Result> {
   try {
     const { session, orgId, dbUserId, lead } = await loadAccessibleLead(leadId);
@@ -157,16 +157,25 @@ export async function saveLeadHealthNotes(
       return { ok: false, error: "No tenés permiso para ver datos de salud" };
     }
     const body = input.body.trim().slice(0, 4000);
+    const weightRaw = (input.weightKg ?? "").toString().trim().replace(",", ".");
+    const weight = weightRaw ? Number(weightRaw) : null;
+    if (weight != null && (!Number.isFinite(weight) || weight < 1 || weight > 400)) return { ok: false, error: "Peso inválido" };
+    const heightRaw = (input.heightCm ?? "").toString().trim();
+    const height = heightRaw ? Number(heightRaw) : null;
+    if (height != null && (!Number.isInteger(height) || height < 30 || height > 250)) return { ok: false, error: "Altura inválida (en cm)" };
+    const fum = (input.lastMenstruationDate ?? "").trim() || null;
+    if (fum && !/^\d{4}-\d{2}-\d{2}$/.test(fum)) return { ok: false, error: "Fecha inválida" };
+    const metrics = { weightKg: weight != null ? String(weight) : null, heightCm: height, lastMenstruationDate: fum };
     const now = new Date();
-    if (!body && input.hasPreexisting == null) {
+    if (!body && input.hasPreexisting == null && weight == null && height == null && !fum) {
       await db.delete(leadHealthNotes).where(and(eq(leadHealthNotes.leadId, lead.id), eq(leadHealthNotes.organizationId, orgId)));
     } else {
       await db
         .insert(leadHealthNotes)
-        .values({ organizationId: orgId, leadId: lead.id, body, hasPreexisting: input.hasPreexisting, updatedById: dbUserId })
+        .values({ organizationId: orgId, leadId: lead.id, body, hasPreexisting: input.hasPreexisting, ...metrics, updatedById: dbUserId })
         .onConflictDoUpdate({
           target: leadHealthNotes.leadId,
-          set: { body, hasPreexisting: input.hasPreexisting, updatedById: dbUserId, updatedAt: now },
+          set: { body, hasPreexisting: input.hasPreexisting, ...metrics, updatedById: dbUserId, updatedAt: now },
         });
     }
     await logActivity(db, {
