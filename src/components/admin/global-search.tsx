@@ -1,14 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
 
 type Results = { contacts: { id: string; name: string; phone: string }[]; leads: { id: string; name: string; stage: string }[] };
 
 /** Buscador de clientes (Ctrl/⌘ K): contactos y oportunidades a las que el usuario tiene acceso. */
 export function GlobalSearch() {
-  const router = useRouter();
   const input = useRef<HTMLInputElement>(null);
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
@@ -56,7 +54,7 @@ export function GlobalSearch() {
   function go(href: string) {
     setOpen(false);
     setQ("");
-    router.push(href);
+    window.location.assign(href);
   }
 
   return (
