@@ -22,7 +22,7 @@ if (!databaseUrl) {
 }
 
 export default defineConfig({
-  schema: ["./src/db/schema.ts", "./src/db/contact-records.ts", "./src/db/agenda.ts", "./src/db/contact-tags.ts", "./src/db/sales.ts"],
+  schema: ["./src/db/schema.ts", "./src/db/contact-records.ts", "./src/db/agenda.ts", "./src/db/contact-tags.ts", "./src/db/sales.ts", "./src/db/automation.ts"],
   out: "./src/db/migrations",
   dialect: "postgresql",
   dbCredentials: {

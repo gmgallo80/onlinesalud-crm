@@ -44,14 +44,14 @@ export function ArchiveButton({ leadId }: { leadId: string }) {
         startTransition(async () => {
           const r = await archiveLeadAction(leadId);
           if (r.ok) {
-            toast.success("Enviada al cementerio");
+            toast.success("Oportunidad archivada");
             router.refresh();
           } else toast.error(r.error);
           setArmed(false);
         });
       }}
     >
-      {pending ? "Archivando…" : armed ? "¿Seguro? Mandar al cementerio" : "Mandar al cementerio"}
+      {pending ? "Archivando…" : armed ? "¿Seguro? Archivar" : "Archivar"}
     </button>
   );
 }

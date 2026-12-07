@@ -4,7 +4,7 @@ import { and, desc, eq, ilike, isNotNull, or, sql, type SQL } from "drizzle-orm"
 import { PageHeader } from "@/components/admin/page-header";
 import { db, isDbConfigured } from "@/db";
 import { contacts, healthProviders, leads, users } from "@/db/schema";
-import { ReactivateButton } from "@/features/cementerio/lead-archive-buttons";
+import { ReactivateButton } from "@/features/archivados/lead-archive-buttons";
 import { summarizeFamilyGroup } from "@/features/leads/family-group";
 import { canViewAllLeads } from "@/lib/auth/policies";
 import { requireAuth } from "@/lib/auth/require-auth";
@@ -25,9 +25,9 @@ const BUCKETS = [
   { key: "old", label: "Más de 90 días", max: Infinity },
 ] as const;
 
-export default async function CementerioPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
+export default async function ArchivedPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const session = await requireAuth();
-  if (!isDbConfigured()) return <PageHeader title="Cementerio" description="Base de datos no configurada." />;
+  if (!isDbConfigured()) return <PageHeader title="Archivados" description="Base de datos no configurada." />;
   const p = await searchParams;
   const orgId = await getDefaultOrganizationId();
   const dbUserId = await resolveDbUserId(session);
@@ -66,7 +66,7 @@ export default async function CementerioPage({ searchParams }: { searchParams: P
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Cementerio" description="Oportunidades archivadas por inactividad o a mano. Reactivá las que valga la pena retomar: vuelven a 1ª gestión." />
+      <PageHeader title="Archivados" description="Oportunidades archivadas por inactividad o a mano. Reactivá las que valga la pena retomar: vuelven a 1ª gestión." />
       <form className="flex flex-wrap items-end gap-2 rounded-xl border border-slate-200 bg-white p-4 text-sm">
         <input name="q" defaultValue={p.q ?? ""} placeholder="Nombre o teléfono" className={`${select} w-48`} aria-label="Buscar" />
         {seeAll ? (
@@ -90,7 +90,7 @@ export default async function CementerioPage({ searchParams }: { searchParams: P
           <option value="MANUAL">Archivados a mano</option>
         </select>
         <button className="h-9 rounded-md bg-teal-700 px-4 font-semibold text-white">Filtrar</button>
-        <Link href="/admin/cementerio" className="h-9 px-2 leading-9 text-slate-500">Limpiar</Link>
+        <Link href="/admin/archivados" className="h-9 px-2 leading-9 text-slate-500">Limpiar</Link>
         <span className="ml-auto text-slate-500">{rows.length} / {total} fichas archivadas</span>
       </form>
 

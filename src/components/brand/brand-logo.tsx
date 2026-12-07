@@ -28,6 +28,16 @@ export function BrandLogo({
   className,
   priority,
 }: BrandLogoProps) {
+  const cls = cn("h-7 w-auto object-contain object-left sm:h-8", className);
+  if (variant === "dark") {
+    // On light surfaces; swaps to the white wordmark in dark mode.
+    return (
+      <>
+        <Image src={LOGO_SRC.dark} alt="ON BROKER" unoptimized width={LOGO_WIDTH} height={LOGO_HEIGHT} priority={priority} className={cn(cls, "dark:hidden")} />
+        <Image src={LOGO_SRC.light} alt="ON BROKER" unoptimized width={LOGO_WIDTH} height={LOGO_HEIGHT} priority={priority} className={cn(cls, "hidden dark:block")} />
+      </>
+    );
+  }
   return (
     <Image
       src={LOGO_SRC[variant]}

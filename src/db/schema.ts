@@ -477,7 +477,7 @@ export const leads = pgTable(
     firstOpenedAt: timestamp("first_opened_at", { withTimezone: true }),
     /** Primera gestión humana (cambio de etapa, nota, tarea o mensaje). */
     firstActionAt: timestamp("first_action_at", { withTimezone: true }),
-    /** Cementerio: oportunidad archivada (fuera del tablero y listas). */
+    /** Archivados: oportunidad archivada (fuera del tablero y listas). */
     archivedAt: timestamp("archived_at", { withTimezone: true }),
     archivedReason: text("archived_reason"),
     isDemo: boolean("is_demo").notNull().default(false),

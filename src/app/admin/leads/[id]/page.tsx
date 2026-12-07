@@ -36,7 +36,7 @@ import { AdminCommentForm, HolderDataForm, LeadFlagsControl } from "@/features/l
 import { SALE_STATUS_LABELS, isSaleStatus } from "@/features/sales/constants";
 import { getSaleByLead } from "@/services/sales";
 import { formatDuration } from "@/services/ops-reports";
-import { ArchiveButton, ReactivateButton } from "@/features/cementerio/lead-archive-buttons";
+import { ArchiveButton, ReactivateButton } from "@/features/archivados/lead-archive-buttons";
 import { summarizeFamilyGroup } from "@/features/leads/family-group";
 import { EMAIL_TEMPLATE_VARIABLES } from "@/features/email/render";
 import { resolveEmailStatus } from "@/integrations/email";
@@ -272,7 +272,7 @@ export default async function LeadDetailPage({
         <Badge variant="outline" title="Desde que entró hasta la primera gestión del vendedor">
           Tiempo de gestión: {lead.firstActionAt ? formatDuration((lead.firstActionAt.getTime() - lead.createdAt.getTime()) / 60_000) : "sin gestionar"}
         </Badge>
-        {lead.archivedAt ? <Badge variant="warning">En el cementerio desde {formatDate(lead.archivedAt)}</Badge> : null}
+        {lead.archivedAt ? <Badge variant="warning">Archivada desde {formatDate(lead.archivedAt)}</Badge> : null}
       </div>
 
       <div className="flex flex-wrap items-center gap-3">

@@ -9,6 +9,7 @@ import { NewOpportunityError } from "@/features/leads/new-opportunity-validation
 import { canAssignLead } from "@/lib/auth/policies";
 import { requireCapabilityOrThrow } from "@/lib/auth/require-auth";
 import { createManualOpportunity } from "@/services/manual-opportunity";
+import { getDefaultOrganizationId } from "@/lib/org";
 
 export type NewOpportunityState = { error?: string; leadId?: string };
 
@@ -20,6 +21,9 @@ export async function saveNewOpportunity(_prev: NewOpportunityState, form: FormD
       [...form.entries()].filter(([k, v]) => typeof v === "string" && !k.startsWith("family_"))
     );
     const leadId = await createManualOpportunity(db, actor, raw, familyGroupFromFormData(form));
+    const { runAutomations } = await import("@/services/automation");
+    const orgId = await getDefaultOrganizationId();
+    await runAutomations(db, orgId, { type: "LEAD_CREATED", leadId, source: typeof raw.source === "string" ? raw.source : null });
     for (const path of ["/admin", "/admin/leads", "/admin/pipeline"]) revalidatePath(path);
     return { leadId };
   } catch (err) {

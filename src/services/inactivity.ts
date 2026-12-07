@@ -14,9 +14,9 @@ export type InactivityRules = {
   contactedDays: number;
   /** Cotizado sin movimiento → Nunca respondieron. */
   quotedDays: number;
-  /** Nunca respondieron → Cementerio. */
+  /** Nunca respondieron → Archivados. */
   noResponseArchiveDays: number;
-  /** Perdido por otro motivo → Cementerio. */
+  /** Perdido por otro motivo → Archivados. */
   lostArchiveDays: number;
 };
 
@@ -77,6 +77,12 @@ export async function applyInactivityRules(db: Database, orgId: string, opts: { 
   await db.insert(settings).values({ organizationId: orgId, key: LAST_RUN_KEY, value: { at: now.getTime() } })
     .onConflictDoUpdate({ target: [settings.organizationId, settings.key], set: { value: { at: now.getTime() }, updatedAt: now } });
 
+  try {
+    const { runScheduledAutomations } = await import("./automation");
+    await runScheduledAutomations(db, orgId, now);
+  } catch {
+    /* automations never block the inactivity rules */
+  }
   const rules = await getInactivityRules(db, orgId);
   if (!rules.enabled) return { noResponse: 0, archived: 0 };
   const before = (d: number) => new Date(now.getTime() - d * 86_400_000);
@@ -109,30 +115,30 @@ export async function applyInactivityRules(db: Database, orgId: string, opts: { 
     await db.update(leads).set({ archivedAt: now, archivedReason: reason })
       .where(and(eq(leads.organizationId, orgId), inArray(leads.id, rows.map((r) => r.id)), isNull(leads.archivedAt)));
     for (const r of rows) {
-      await logActivity(db, { organizationId: orgId, leadId: r.id, contactId: r.contactId, type: "lead_archived", description: `Al cementerio: ${d} días sin movimiento` });
+      await logActivity(db, { organizationId: orgId, leadId: r.id, contactId: r.contactId, type: "lead_archived", description: `Archivada: ${d} días sin movimiento` });
     }
     archived += rows.length;
   }
   return { noResponse, archived };
 }
 
-/** Manual "mandar al cementerio". */
+/** Manual "archivar". */
 export async function archiveLead(db: Database, input: { orgId: string; leadId: string; actorUserId: string | null }) {
   const [row] = await db.update(leads).set({ archivedAt: new Date(), archivedReason: "MANUAL" })
     .where(and(eq(leads.id, input.leadId), eq(leads.organizationId, input.orgId), isNull(leads.archivedAt), ne(leads.stage, "WON")))
     .returning({ id: leads.id, contactId: leads.contactId });
   if (!row) throw new Error("No se puede archivar esta oportunidad");
-  await logActivity(db, { organizationId: input.orgId, leadId: row.id, contactId: row.contactId, actorUserId: input.actorUserId, type: "lead_archived", description: "Enviada al cementerio" });
+  await logActivity(db, { organizationId: input.orgId, leadId: row.id, contactId: row.contactId, actorUserId: input.actorUserId, type: "lead_archived", description: "Oportunidad archivada" });
 }
 
-/** Back from the cementerio: Contactado (1ª gestión) and a fresh inactivity clock. */
+/** Back from Archivados: Contactado (1ª gestión) and a fresh inactivity clock. */
 export async function reactivateLead(db: Database, input: { orgId: string; leadId: string; actorUserId: string | null }) {
   const lead = await db.query.leads.findFirst({ where: and(eq(leads.id, input.leadId), eq(leads.organizationId, input.orgId)) });
-  if (!lead || !lead.archivedAt) throw new Error("La oportunidad no está en el cementerio");
+  if (!lead || !lead.archivedAt) throw new Error("La oportunidad no está archivada");
   await db.update(leads).set({ archivedAt: null, archivedReason: null, updatedAt: new Date() })
     .where(and(eq(leads.id, lead.id), eq(leads.organizationId, input.orgId)));
   if (lead.stage === "LOST") {
     await transitionLeadStage(db, { leadId: lead.id, orgId: input.orgId, toStage: "CONTACTED", userId: input.actorUserId });
   }
-  await logActivity(db, { organizationId: input.orgId, leadId: lead.id, contactId: lead.contactId, actorUserId: input.actorUserId, type: "lead_reactivated", description: "Reactivada desde el cementerio" });
+  await logActivity(db, { organizationId: input.orgId, leadId: lead.id, contactId: lead.contactId, actorUserId: input.actorUserId, type: "lead_reactivated", description: "Reactivada desde Archivados" });
 }

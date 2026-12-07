@@ -43,6 +43,8 @@ export interface CreateLeadFormInput {
   utmCampaign?: string | null;
   consentAt?: Date | null;
   consentVersion?: string | null;
+  /** Seller to assign on creation (e.g. lead source default). Must belong to the org. */
+  assignedToId?: string | null;
 }
 
 export interface CreateLeadFromFormResult {
@@ -77,7 +79,7 @@ export async function createLeadFromForm(
   const email = normalizeEmail(input.email);
   const familyGroup = normalizeFamilyGroup(input.familyGroup ?? []);
 
-  return db.transaction(async (tx) => {
+  const created = await db.transaction(async (tx) => {
     let contactCreated = false;
     let contact = await tx.query.contacts.findFirst({
       where: and(
@@ -158,6 +160,7 @@ export async function createLeadFromForm(
         organizationId: orgId,
         contactId: contact.id,
         campaignId,
+        assignedToId: input.assignedToId ?? null,
         stage: "NEW",
         commercialClassification: "LEAD",
         score: scoreResult.score,
@@ -247,4 +250,7 @@ export async function createLeadFromForm(
       created: contactCreated,
     };
   });
+  const { runAutomations } = await import("./automation");
+  await runAutomations(db, orgId, { type: "LEAD_CREATED", leadId: created.leadId, source: input.source?.trim() || null });
+  return created;
 }

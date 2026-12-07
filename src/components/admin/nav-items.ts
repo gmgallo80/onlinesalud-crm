@@ -12,6 +12,7 @@ import {
   Target,
   Receipt,
   Archive,
+  Workflow,
 } from "lucide-react";
 
 import {
@@ -85,8 +86,8 @@ export const NAV_ITEMS: NavItem[] = [
     show: (role) => !isAgent(role),
   },
   {
-    href: "/admin/cementerio",
-    label: "Cementerio",
+    href: "/admin/archivados",
+    label: "Archivados",
     icon: Archive,
     show: () => true,
   },
@@ -131,6 +132,12 @@ export const NAV_ITEMS: NavItem[] = [
     label: "Reportes",
     icon: BarChart3,
     show: () => true,
+  },
+  {
+    href: "/admin/automatizacion",
+    label: "Automatización",
+    icon: Workflow,
+    show: (role) => canManageSettings(role),
   },
   {
     href: "/admin/campaigns",

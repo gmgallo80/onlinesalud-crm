@@ -18,3 +18,13 @@
   outline: 2px solid var(--brand);
   outline-offset: 3px;
 }
+
+:global(.dark) .workspace {
+  color: #cbd5e1;
+}
+
+:global(.dark) .workspace :global(main .bg-card) {
+  border-color: #263247;
+  background-color: var(--card);
+  box-shadow: none;
+}

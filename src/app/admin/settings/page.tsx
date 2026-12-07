@@ -145,7 +145,7 @@ export default async function SettingsPage() {
           { href: "/admin/settings/etapas", title: "Etapas del pipeline", text: "Nombres de las etapas que ve el equipo." },
           { href: "/admin/settings/etiquetas", title: "Etiquetas de contactos", text: "Grupos y etiquetas para clasificar y filtrar contactos." },
           { href: "/admin/settings/comisiones", title: "Comisiones", text: "% general y por vendedor para las ventas nuevas." },
-          { href: "/admin/settings/inactividad", title: "Reglas de inactividad", text: "Días hasta Nunca respondieron y Cementerio." },
+          { href: "/admin/settings/inactividad", title: "Reglas de inactividad", text: "Días hasta Nunca respondieron y Archivados." },
           { href: "/admin/settings/fuentes", title: "Fuentes de prospectos", text: "Webhooks para Zapier, Elegimejor, Datex y otros." },
         ].map((c) => (
           <Link key={c.href} href={c.href} className="rounded-xl border border-border bg-white p-4 hover:border-brand">

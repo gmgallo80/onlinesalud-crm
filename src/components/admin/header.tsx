@@ -4,6 +4,7 @@ import { Menu } from "lucide-react";
 
 import { GlobalSearch } from "@/components/admin/global-search";
 import { PresencePing } from "@/components/admin/presence-ping";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 
 import { LogoutButton } from "@/components/admin/logout-button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -50,6 +51,7 @@ export function AdminHeader({ user, onMenuClick }: AdminHeaderProps) {
       </div>
 
       <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+        <ThemeToggle />
         <div className="hidden text-right sm:block">
           <p className="text-sm font-medium text-zinc-900">{user.fullName}</p>
           <p className="max-w-[12rem] truncate text-xs text-muted-foreground">

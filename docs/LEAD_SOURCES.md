@@ -26,4 +26,4 @@ Campos (español o inglés):
 Respuesta: `{"ok":true,"leadId":"…","newContact":true}`. Errores: 401 (clave), 400 (datos), 429 (más de 120 por minuto).
 
 El contacto se deduplica por teléfono (se suma una oportunidad nueva). Si la fuente tiene vendedor por
-defecto, la oportunidad entra asignada. La fuente aparece en los filtros del tablero y del cementerio.
+defecto, la oportunidad entra asignada. La fuente aparece en los filtros del tablero y de Archivados.

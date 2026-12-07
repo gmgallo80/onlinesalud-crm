@@ -62,7 +62,7 @@ export default async function PipelinePage({ searchParams }: { searchParams: Pro
   const columns: PipelineColumn[] = BOARD_COLUMNS.map((key) => ({
     key,
     label: columnLabel(key),
-    hint: key === "WON" ? `Visibles ${WON_VISIBLE_DAYS} días después de la última modificación` : key === "NO_RESPONSE" || key === "DISCARDED" ? "Pasan al Cementerio según las reglas de inactividad" : undefined,
+    hint: key === "WON" ? `Visibles ${WON_VISIBLE_DAYS} días después de la última modificación` : key === "NO_RESPONSE" || key === "DISCARDED" ? "Pasan a Archivados según las reglas de inactividad" : undefined,
     cards: cards.filter((c) => c.column === key).map(toCard),
   }));
   const newCount = cards.filter((c) => c.column === "NEW").length;

@@ -28,7 +28,7 @@ function fail(err: unknown): Result {
 }
 
 function refresh(leadId: string) {
-  revalidatePath("/admin/cementerio");
+  revalidatePath("/admin/archivados");
   revalidatePath("/admin/pipeline");
   revalidatePath("/admin/leads");
   revalidatePath(`/admin/leads/${leadId}`);

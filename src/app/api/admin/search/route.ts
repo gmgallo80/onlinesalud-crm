@@ -36,6 +36,6 @@ export async function GET(request: Request) {
   ]);
   return Response.json({
     contacts: contactRows.map((c) => ({ id: c.id, name: [c.firstName, c.lastName].filter(Boolean).join(" ") || c.phone, phone: c.phone })),
-    leads: leadRows.map((l) => ({ id: l.id, name: [l.firstName, l.lastName].filter(Boolean).join(" ") || l.phone, stage: l.archivedAt ? "Cementerio" : labels[l.stage] })),
+    leads: leadRows.map((l) => ({ id: l.id, name: [l.firstName, l.lastName].filter(Boolean).join(" ") || l.phone, stage: l.archivedAt ? "Archivada" : labels[l.stage] })),
   });
 }

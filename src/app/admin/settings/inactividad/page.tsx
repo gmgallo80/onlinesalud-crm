@@ -1,7 +1,7 @@
 import { PageHeader } from "@/components/admin/page-header";
 import { Card, CardContent } from "@/components/ui/card";
 import { db, isDbConfigured } from "@/db";
-import { saveInactivityRulesAction } from "@/features/cementerio/actions";
+import { saveInactivityRulesAction } from "@/features/archivados/actions";
 import { ActionForm } from "@/features/settings/catalog-forms";
 import { canManageCatalog } from "@/lib/auth/policies";
 import { requireCapability } from "@/lib/auth/require-auth";
@@ -37,17 +37,17 @@ export default async function InactivitySettingsPage() {
               <input name="quotedDays" type="number" min={1} max={3650} defaultValue={rules.quotedDays} className={input} />
             </label>
             <label className="block text-sm">
-              Nunca respondieron → Cementerio (días)
+              Nunca respondieron → Archivados (días)
               <input name="noResponseArchiveDays" type="number" min={1} max={3650} defaultValue={rules.noResponseArchiveDays} className={input} />
             </label>
             <label className="block text-sm">
-              {labels.LOST} por otro motivo → Cementerio (días)
+              {labels.LOST} por otro motivo → Archivados (días)
               <input name="lostArchiveDays" type="number" min={1} max={3650} defaultValue={rules.lostArchiveDays} className={input} />
             </label>
             <ul className="list-disc space-y-1 pl-5 text-xs text-muted-foreground">
               <li>&quot;Nunca respondieron&quot; es {labels.LOST} con el motivo &quot;No respondió&quot;; queda registrado en el historial.</li>
               <li>{labels.NEW}, {labels.DOCUMENTATION}, {labels.SUBMITTED} y {labels.WON} nunca se mueven solas.</li>
-              <li>Desde el Cementerio se reactivan: vuelven a {labels.CONTACTED} con el reloj en cero.</li>
+              <li>Desde Archivados se reactivan: vuelven a {labels.CONTACTED} con el reloj en cero.</li>
             </ul>
           </ActionForm>
         </CardContent>

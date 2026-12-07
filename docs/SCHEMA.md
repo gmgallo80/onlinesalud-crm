@@ -74,7 +74,14 @@ final de `0000_init.sql` porque el schema de Drizzle no lo puede describir.
 
 - `leads`: datos del titular y del pagador (`holder_*`, `payer_*`), `admin_comment`, `responded`,
   `interested`, `first_opened_at` (sin abrir = NUEVO), `first_action_at` (tiempo de gestión),
-  `archived_at` / `archived_reason` (cementerio).
+  `archived_at` / `archived_reason` (archivados).
 - `lead_health_notes`: `weight_kg`, `height_cm`, `last_menstruation_date` (dato de salud, restringido).
 - `users.commission_pct`: % de comisión propio del vendedor.
 - Settings: `commission_settings`, `inactivity_rules`, `lead_sources`.
+
+### Agregados en `0003_automation`
+
+- `automation_rules` (disparador + acción en JSON), `automation_executions` (historial; evita repetir
+  "oportunidad nueva" y "días sin movimiento" para la misma oportunidad).
+- `outreach_campaigns` / `outreach_recipients`: campañas por etiquetas y el resultado por contacto
+  (distintas de `campaigns`, que son las de Meta/Google Ads).

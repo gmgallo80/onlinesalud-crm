@@ -165,7 +165,7 @@ export async function listTagsForContacts(db: DbClient, orgId: string, contactId
 /** Replaces the contact's tags. The viewer must be able to see the contact. */
 export async function setContactTags(viewer: ContactViewer, contactId: string, tagIds: string[], client = defaultDb) {
   if (!Array.isArray(tagIds) || tagIds.some((id) => typeof id !== "string" || !UUID.test(id))) throw new Error("Etiqueta no válida.");
-  return client.transaction(async (tx) => {
+  const result = await client.transaction(async (tx) => {
     await getContact(viewer, contactId, tx);
     const orgId = viewer.organizationId;
     const current = (await tx.select({ tagId: contactTagAssignments.tagId }).from(contactTagAssignments)
@@ -194,8 +194,13 @@ export async function setContactTags(viewer: ContactViewer, contactId: string, t
       await tx.insert(activities).values({ organizationId: orgId, contactId, actorUserId: viewer.id, type: "contact_tags_changed",
         description: `Etiquetas: ${parts.join("; ")}`, metadata: { added: toAdd, removed: toRemove } });
     }
-    return { added: toAdd.length, removed: toRemove.length };
+    return { added: toAdd, removed: toRemove.length };
   });
+  if (result.added.length) {
+    const { runAutomations } = await import("./automation");
+    await runAutomations(client, viewer.organizationId, { type: "TAG_ADDED", contactId, tagIds: result.added });
+  }
+  return { added: result.added.length, removed: result.removed };
 }
 
 export { ContactAccessError };

@@ -171,6 +171,9 @@ export async function transitionLeadStage(
     }
   });
 
+  const { runAutomations } = await import("./automation");
+  await runAutomations(db, input.orgId, { type: "STAGE_ENTERED", leadId: input.leadId, stage: input.toStage });
+
   return {
     leadId: input.leadId,
     fromStage,

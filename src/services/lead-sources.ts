@@ -2,7 +2,7 @@ import { randomBytes, timingSafeEqual } from "node:crypto";
 import { and, eq } from "drizzle-orm";
 
 import type { Database, DbClient } from "@/db";
-import { leads, settings, users } from "@/db/schema";
+import { settings, users } from "@/db/schema";
 import { familyFromAges } from "@/features/leads/family-group";
 import { slugSourceKey, type InboundLead } from "@/features/lead-sources/inbound";
 import { createLeadFromForm } from "./leads";
@@ -82,10 +82,9 @@ export async function ingestLead(db: Database, orgId: string, source: LeadSource
     interestedProvider: lead.provider,
     observations,
     source: source.key,
+    assignedToId: source.sellerId,
   });
   if (source.sellerId) {
-    await db.update(leads).set({ assignedToId: source.sellerId, updatedAt: new Date() })
-      .where(and(eq(leads.id, result.leadId), eq(leads.organizationId, orgId)));
     await logActivity(db, { organizationId: orgId, leadId: result.leadId, contactId: result.contactId, type: "lead_assigned", description: `Asignada automáticamente (fuente ${source.name})` });
   }
   return result;

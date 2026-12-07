@@ -47,9 +47,9 @@ CRM para la venta de medicina prepaga de **ON BROKER**, construido a partir del 
   oportunidad sale de Alta, la venta queda Anulada.
 - **Datos del titular y pagador** en la oportunidad; peso/altura/IMC/FUM con las preexistencias
   (restringido). Comentario al administrador.
-- **Inactividad y Cementerio**: Contactado/Cotizado sin movimiento → Perdido "No respondió"
-  (columna Nunca respondieron); Perdidos → Cementerio después de N días (Configuración → Reglas de
-  inactividad). Se aplica al abrir tablero/listas (cada 10 min). `/admin/cementerio` reactiva.
+- **Inactividad y Archivados**: Contactado/Cotizado sin movimiento → Perdido "No respondió"
+  (columna Nunca respondieron); Perdidos → Archivados después de N días (Configuración → Reglas de
+  inactividad). Se aplica al abrir tablero/listas (cada 10 min). `/admin/archivados` reactiva.
 - **Tablero**: columnas Nunca respondieron y Descartados, marcas NUEVO / Respondió / Interesado /
   cápitas / sin plan / próxima acción, filtros (vendedor, fuente, situación, residencia, cápitas,
   fecha, acción), export CSV, refresco cada 30 s con aviso sonoro opcional.
@@ -58,6 +58,15 @@ CRM para la venta de medicina prepaga de **ON BROKER**, construido a partir del 
   actividad de conexión (heartbeat `/api/admin/presence`).
 - **Fuentes de prospectos**: webhook por fuente con clave (`docs/LEAD_SOURCES.md`).
 - **Buscador global** (Ctrl/⌘ K) de contactos y oportunidades.
+- **Automatización** (`/admin/automatizacion`, ADMIN/MANAGER; migración `0003_automation`): reglas
+  "cuando → entonces" (oportunidad nueva / pasa a etapa / etiqueta agregada / N días sin movimiento →
+  crear tarea, agregar o quitar etiqueta, email o plantilla de WhatsApp), con sugerencias e historial;
+  **campañas por etiquetas** (alguna/todas, excluir) por tareas, email o WhatsApp, máx. 500 contactos,
+  resultado por contacto. Las etiquetas que agrega una regla no disparan otras reglas.
+- **Archivados** (antes "Cementerio"): `/admin/archivados`.
+- **Modo claro / oscuro**: botón en el encabezado (claro → oscuro → sistema), guardado en el navegador
+  (`next-themes`). Los colores claros de Tailwind se remapean en oscuro con el bloque generado por
+  `scripts/gen-dark-theme.py` al final de `globals.css`; si se usan colores nuevos, regenerarlo.
 - **Etiquetas de contactos:** grupos y etiquetas en Configuración → Etiquetas (ADMIN/MANAGER);
   cualquier usuario con acceso al contacto y permiso comercial las asigna desde la ficha; filtro
   por etiqueta en Contactos. Migración `0001_contact_tags_onbroker` (también renombra a ON BROKER
