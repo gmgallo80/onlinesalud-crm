@@ -72,11 +72,29 @@ CRM para la venta de medicina prepaga de **ON BROKER**, construido a partir del 
   por etiqueta en Contactos. Migración `0001_contact_tags_onbroker` (también renombra a ON BROKER
   la organización, plantillas de mail y borradores de la KB).
 
+## Dominio (desde 07/12/2026)
+
+Todo vive en **opcionesdesalud.com.ar** (Plesk, mismo servidor):
+
+| Dirección | Qué es |
+|---|---|
+| `/` | Web pública con formulario de cotización (repo `gmgallo80/onlinesalud`, carpeta `web/`) |
+| `/intranet` | Intranet (mismo repo, `content/`) |
+| `/crm` | Este CRM: Next.js con `basePath: "/crm"` (`src/lib/base-path.ts`) |
+
+El CRM sigue corriendo como app Node en `crm-onlinesalud.gerardomgallo.com`; nginx de
+opcionesdesalud.com.ar le pasa `/crm` (directivas en `deploy/nginx-crm.conf` del repo de la intranet).
+Variables: `NEXT_PUBLIC_APP_URL=https://opcionesdesalud.com.ar/crm`,
+`AUTH_URL=https://opcionesdesalud.com.ar/crm/api/auth`. La dirección vieja redirige a la nueva.
+
+Con `basePath`, `next/link`, el router, `redirect()` y las server actions ya agregan `/crm`; los `<a>`,
+`<form action>`, `fetch()`, encabezados `Location` y `next/image` usan `withBase()`.
+
 ## Producción (Plesk) — funcionando
 
 | | |
 |---|---|
-| URL | https://crm-onlinesalud.gerardomgallo.com |
+| URL | https://opcionesdesalud.com.ar/crm (app en crm-onlinesalud.gerardomgallo.com) |
 | Servidor | Plesk Obsidian 18.0.82 en `srv1431382.hstgr.cloud` (AlmaLinux 9, IP 187.124.68.30) |
 | DNS | registro A `crm-onlinesalud` en Hostinger hPanel (dominio gerardomgallo.com) |
 | SSL | Let's Encrypt, redirección http→https |
@@ -86,7 +104,7 @@ CRM para la venta de medicina prepaga de **ON BROKER**, construido a partir del 
 | Git | Plesk Git con URL HTTPS del repo, deploy **manual** |
 | Base | PostgreSQL 16, base `onlinesalud_crm`, usuario `onlinesalud_crm_1` |
 | ADMIN | `info@gerardomgallo.com` |
-| Health | `GET /api/health` → `{"status":"ok", … "database":"ok"}` |
+| Health | `GET /crm/api/health` → `{"status":"ok", … "database":"ok"}` |
 
 Setup inicial ya corrido (28/11/2026): migración `0000_init` aplicada, organización `onlinesalud`,
 catálogo de prepagas y plantillas de mail, usuario ADMIN, KB (8 categorías, 148 documentos en

@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/base-path";
 import type { Metadata, Viewport } from "next";
 import { Montserrat, Nunito_Sans } from "next/font/google";
 import { ThemeProvider } from "@/components/theme/theme-provider";
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
     template: "%s | ON BROKER CRM",
   },
   description: "CRM de ON BROKER para la venta de planes de medicina prepaga.",
-  icons: { icon: "/brand/icon.svg" },
+  icons: { icon: withBase("/brand/icon.svg") },
   robots: { index: false, follow: false },
 };
 

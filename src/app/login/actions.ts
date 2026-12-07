@@ -1,5 +1,6 @@
 "use server";
 
+import { withBase } from "@/lib/base-path";
 import { AuthError } from "next-auth";
 import { redirect } from "next/navigation";
 
@@ -24,7 +25,8 @@ export async function loginWithPassword(formData: FormData) {
     await signIn("credentials", {
       email,
       password,
-      redirectTo: "/admin",
+      // Absolute path (with basePath): Auth.js resolves it against AUTH_URL's origin.
+      redirectTo: withBase("/admin"),
     });
   } catch (error) {
     if (error instanceof AuthError) {

@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/base-path";
 import type { NextRequest } from "next/server";
 
 import { db, isDbConfigured } from "@/db";
@@ -19,7 +20,7 @@ export async function GET(request: NextRequest) {
     // code is in this request URL: never leak it through Referer or caches.
     return new Response(null, {
       status: 303,
-      headers: { Location: `/admin/agenda/google?resultado=${result}`, "Referrer-Policy": "no-referrer", "Cache-Control": "no-store" },
+      headers: { Location: withBase(`/admin/agenda/google?resultado=${result}`), "Referrer-Policy": "no-referrer", "Cache-Control": "no-store" },
     });
   };
   try {
@@ -32,7 +33,7 @@ export async function GET(request: NextRequest) {
     return done(result);
   } catch (err) {
     if (err instanceof UnauthorizedError || err instanceof ContactAccessError) {
-      return new Response(null, { status: 303, headers: { Location: "/login", "Cache-Control": "no-store" } });
+      return new Response(null, { status: 303, headers: { Location: withBase("/login"), "Cache-Control": "no-store" } });
     }
     logger.error("calendar.oauth_callback_failed", { error: err instanceof Error ? err.name : "unknown" });
     return done("GOOGLE_ERROR");

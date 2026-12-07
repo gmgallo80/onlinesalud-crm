@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/base-path";
 import { desc, eq } from "drizzle-orm";
 
 import { PageHeader } from "@/components/admin/page-header";
@@ -337,7 +338,7 @@ export default async function SettingsPage() {
               <p className="text-xs text-muted-foreground">
                 Configuración completa del asistente (AI_MODE, KB, costos, auditoría):{" "}
                 <a
-                  href="/admin/settings/assistant"
+                  href={withBase("/admin/settings/assistant")}
                   className="text-brand underline-offset-2 hover:underline"
                 >
                   Asistente IA

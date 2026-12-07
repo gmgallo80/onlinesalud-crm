@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/base-path";
 import Link from "next/link";
 import { randomUUID } from "node:crypto";
 import { and, eq } from "drizzle-orm";
@@ -84,7 +85,7 @@ export default async function NewAppointmentPage({ searchParams }: { searchParam
               Elegí un contacto {managesAllAppointments(viewer) ? "" : "de tus oportunidades "}o creá una reunión interna sin contacto.
             </p>
           </div>
-          <form className="flex gap-2" action="/admin/agenda/nueva">
+          <form className="flex gap-2" action={withBase("/admin/agenda/nueva")}>
             <input name="q" defaultValue={params.q ?? ""} placeholder="Nombre, teléfono o email" className="min-h-11 w-full rounded-md border border-slate-200 px-3 text-sm" />
             <button className="inline-flex min-h-11 items-center gap-2 rounded-md bg-slate-900 px-4 text-sm font-semibold text-white" type="submit">
               <Search className="size-4" /> Buscar

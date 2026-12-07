@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/base-path";
 import Link from "next/link";
 import { CalendarDays, ChevronLeft, ChevronRight, Plus } from "lucide-react";
 
@@ -100,7 +101,7 @@ export default async function AgendaPage({ searchParams }: { searchParams: Promi
         </div>
       </div>
 
-      <form className="grid grid-cols-2 gap-2 rounded-xl border border-slate-200 bg-white p-3 sm:gap-3 sm:p-4 lg:grid-cols-[repeat(4,minmax(0,1fr))_auto] lg:items-end" action="/admin/agenda">
+      <form className="grid grid-cols-2 gap-2 rounded-xl border border-slate-200 bg-white p-3 sm:gap-3 sm:p-4 lg:grid-cols-[repeat(4,minmax(0,1fr))_auto] lg:items-end" action={withBase("/admin/agenda")}>
         <input type="hidden" name="vista" value={range.view} />
         <label className="min-w-0 space-y-1 text-sm">
           <span className="text-slate-600">Fecha</span>

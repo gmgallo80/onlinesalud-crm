@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/base-path";
 import Link from "next/link";
 
 import { PageHeader } from "@/components/admin/page-header";
@@ -84,7 +85,7 @@ export default async function PipelinePage({ searchParams }: { searchParams: Pro
         actions={
           <div className="flex flex-wrap gap-2">
             <LiveRefresh newCount={newCount} />
-            <a href={`/admin/pipeline/export?${qs}`} className="inline-flex min-h-9 items-center rounded-md border border-slate-200 bg-white px-3 text-sm">📥 Exportar Excel</a>
+            <a href={withBase(`/admin/pipeline/export?${qs}`)} className="inline-flex min-h-9 items-center rounded-md border border-slate-200 bg-white px-3 text-sm">📥 Exportar Excel</a>
             {canAssignLead(session.role) ? <Link href="/admin/leads/new" className="inline-flex min-h-9 items-center rounded-md bg-teal-700 px-3 text-sm font-semibold text-white">+ Nueva oportunidad</Link> : null}
           </div>
         }

@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+
+import { withBase } from "@/lib/base-path";import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { DOCUMENT_CATEGORIES } from "./document-categories";
 
@@ -15,7 +16,7 @@ export function DocumentForm({ contactId, requestId, opportunities, allowGeneral
   return <details className="rounded-xl border border-slate-200 bg-white p-5"><summary className="cursor-pointer font-semibold text-sky-800">+ Subir documentación</summary>
     <form className="mt-5 grid gap-4 sm:grid-cols-2" onSubmit={async e => {
       e.preventDefault(); if (pending) return; const form = e.currentTarget; setPending(true); setMessage("");
-      try { const response = await fetch(`/admin/contacts/${contactId}/documents`, { method: "POST", body: new FormData(form) });
+      try { const response = await fetch(withBase(`/admin/contacts/${contactId}/documents`), { method: "POST", body: new FormData(form) });
         const result = await response.json(); setMessage(result.message); if (response.ok) { form.reset(); router.refresh(); }
       } catch { setMessage("No se pudo subir el archivo. Volvé a intentar."); } finally { setPending(false); }
     }}>

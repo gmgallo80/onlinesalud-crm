@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/base-path";
 import Link from "next/link";
 
 import { PageHeader } from "@/components/admin/page-header";
@@ -45,7 +46,7 @@ export default async function SalesPage({ searchParams }: { searchParams: Promis
       <PageHeader
         title={seeAll ? "Ventas" : "Mis ventas"}
         description="Cada oportunidad que pasa a Alta aprobada genera su venta. Acá se completan cuotas, vigencia, comisión y cobro."
-        actions={<a href={`/admin/ventas/export?${qs}`} className="inline-flex min-h-10 items-center rounded-md border border-slate-200 bg-white px-4 text-sm font-medium">Exportar Excel (CSV)</a>}
+        actions={<a href={withBase(`/admin/ventas/export?${qs}`)} className="inline-flex min-h-10 items-center rounded-md border border-slate-200 bg-white px-4 text-sm font-medium">Exportar Excel (CSV)</a>}
       />
 
       <form className="flex flex-wrap items-end gap-2 rounded-xl border border-slate-200 bg-white p-4 text-sm">

@@ -43,13 +43,13 @@ describe("proxy login redirect behind a reverse proxy", () => {
     if (authUrl) vi.stubEnv("AUTH_URL", authUrl);
     for (const proto of ["https", "http"] as const) {
       const location = await clientLocation(internalRequest("/admin/leads", proto));
-      expect(location).toBe("/login?error=unauthorized");
+      expect(location).toBe("/crm/login?error=unauthorized");
     }
   });
 
   it("NEXTAUTH_URL pointing at localhost cannot leak either", async () => {
     vi.stubEnv("NEXTAUTH_URL", "http://localhost:3000");
-    expect(await clientLocation(internalRequest("/admin"))).toBe("/login?error=unauthorized");
+    expect(await clientLocation(internalRequest("/admin"))).toBe("/crm/login?error=unauthorized");
   });
 
   it("public routes (login, logout endpoint) pass through without redirect", async () => {
@@ -60,7 +60,7 @@ describe("proxy login redirect behind a reverse proxy", () => {
 
   it("unauthorizedLoginUrl keeps the given origin and a fixed path", () => {
     const url = unauthorizedLoginUrl("https://localhost:3000");
-    expect(url.href).toBe("https://localhost:3000/login?error=unauthorized");
-    expect(getRelativeURL(url, "https://localhost:3000/admin")).toBe("/login?error=unauthorized");
+    expect(url.href).toBe("https://localhost:3000/crm/login?error=unauthorized");
+    expect(getRelativeURL(url, "https://localhost:3000/admin")).toBe("/crm/login?error=unauthorized");
   });
 });

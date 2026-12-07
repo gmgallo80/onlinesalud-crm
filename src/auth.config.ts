@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/base-path";
 import type { NextAuthConfig } from "next-auth";
 
 /**
@@ -13,8 +14,10 @@ export const authConfig = {
     strategy: "jwt",
     maxAge: 60 * 60 * 24 * 7,
   },
+  // Auth.js routes live under the Next basePath (opcionesdesalud.com.ar/crm/api/auth).
+  basePath: withBase("/api/auth"),
   pages: {
-    signIn: "/login",
+    signIn: withBase("/login"),
   },
   trustHost: true,
   secret: process.env.AUTH_SECRET,

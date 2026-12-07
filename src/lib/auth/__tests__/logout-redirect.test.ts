@@ -22,8 +22,8 @@ describe("logout redirect", () => {
   it("is a 303 to the relative /login path", () => {
     const res = logoutRedirectResponse();
     expect(res.status).toBe(303);
-    expect(res.headers.get("location")).toBe("/login");
-    expect(LOGIN_PATH).toBe("/login");
+    expect(res.headers.get("location")).toBe("/crm/login");
+    expect(LOGIN_PATH).toBe("/crm/login");
   });
 
   it("production behind Passenger: internal localhost request URL never leaks", async () => {
@@ -37,7 +37,7 @@ describe("logout redirect", () => {
     expect(destroyAllSessions).toHaveBeenCalledTimes(1);
     expect(res.status).toBe(303);
     const location = res.headers.get("location")!;
-    expect(location).toBe("/login");
+    expect(location).toBe("/crm/login");
     expect(location).not.toMatch(/localhost|:\/\//);
   });
 
@@ -45,7 +45,7 @@ describe("logout redirect", () => {
     const res = await (POST as unknown as Handler)(
       postFrom("http://localhost:3000/api/auth/logout")
     );
-    expect(res.headers.get("location")).toBe("/login");
+    expect(res.headers.get("location")).toBe("/crm/login");
   });
 
   it("ignores malicious Host headers and callbackUrl parameters (no open redirect)", async () => {
@@ -55,7 +55,7 @@ describe("logout redirect", () => {
         "x-forwarded-host": "evil.example",
       })
     );
-    expect(res.headers.get("location")).toBe("/login");
+    expect(res.headers.get("location")).toBe("/crm/login");
   });
 
   it("the route never derives the target from request URL or env origins", () => {

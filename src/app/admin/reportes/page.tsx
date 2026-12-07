@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/base-path";
 import { Suspense } from "react";
 
 import { PageHeader } from "@/components/admin/page-header";
@@ -90,7 +91,7 @@ export default async function ReportsPage({
           <button type="submit" className="h-10 rounded-md border border-border bg-white px-3 text-sm font-medium hover:bg-zinc-50">
             Filtrar
           </button>
-          <a href={`/admin/reportes/export?${exportParams.toString()}`} className="h-10 rounded-md border border-border bg-white px-3 py-2 text-sm font-medium hover:bg-zinc-50">
+          <a href={withBase(`/admin/reportes/export?${exportParams.toString()}`)} className="h-10 rounded-md border border-border bg-white px-3 py-2 text-sm font-medium hover:bg-zinc-50">
             Exportar CSV
           </a>
         </form>

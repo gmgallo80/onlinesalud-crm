@@ -72,7 +72,7 @@ describe("Salir: client logout flow", () => {
       redirect: "manual",
     });
     expect(destroyAllSessions).toHaveBeenCalledTimes(1);
-    expect(navigate).toHaveBeenCalledExactlyOnceWith("/login");
+    expect(navigate).toHaveBeenCalledExactlyOnceWith("/crm/login");
   });
 
   it("reverse proxy: internal localhost:3000, public host → lands on the public /login", async () => {
@@ -82,7 +82,7 @@ describe("Salir: client logout flow", () => {
 
     const res = await fetch.mock.results[0].value;
     expect(res.status).toBe(303);
-    expect(res.headers.get("location")).toBe("/login");
+    expect(res.headers.get("location")).toBe("/crm/login");
     expect(browser.visited).toEqual([`${PUBLIC_ORIGIN}/login`]);
     expect(browser.visited.join()).not.toMatch(/localhost|127\.0\.0\.1|:3000/);
   });
@@ -117,14 +117,14 @@ describe("Salir: client logout flow", () => {
 
     expect(event.preventDefault).toHaveBeenCalledTimes(2);
     expect(fetch).toHaveBeenCalledTimes(1);
-    expect(navigate).toHaveBeenCalledExactlyOnceWith("/login");
+    expect(navigate).toHaveBeenCalledExactlyOnceWith("/crm/login");
   });
 });
 
 describe("Salir: rendered markup", () => {
   it("LogoutButton keeps a relative native POST fallback", () => {
     const html = renderToStaticMarkup(createElement(LogoutButton));
-    expect(html).toContain('action="/api/auth/logout"');
+    expect(html).toContain('action="/crm/api/auth/logout"');
     expect(html).toContain('method="post"');
     expect(html).toContain('type="submit"');
     expect(html).toContain("Salir");

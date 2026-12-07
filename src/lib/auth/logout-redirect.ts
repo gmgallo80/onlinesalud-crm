@@ -1,4 +1,5 @@
-export const LOGIN_PATH = "/login";
+import { withBase } from "@/lib/base-path";
+export const LOGIN_PATH = withBase("/login");
 
 /**
  * 303 to the login page with a relative Location.

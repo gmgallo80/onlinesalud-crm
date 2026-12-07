@@ -1,5 +1,6 @@
 "use client";
 
+import { withBase } from "@/lib/base-path";
 import { useEffect, useRef, useState } from "react";
 import { Search } from "lucide-react";
 
@@ -32,7 +33,7 @@ export function GlobalSearch() {
     }
     const ctrl = new AbortController();
     const t = window.setTimeout(() => {
-      fetch(`/api/admin/search?q=${encodeURIComponent(q.trim())}`, { signal: ctrl.signal })
+      fetch(withBase(`/api/admin/search?q=${encodeURIComponent(q.trim())}`), { signal: ctrl.signal })
         .then((r) => (r.ok ? r.json() : { contacts: [], leads: [] }))
         .then((data: Results) => {
           setResults(data);
@@ -54,7 +55,7 @@ export function GlobalSearch() {
   function go(href: string) {
     setOpen(false);
     setQ("");
-    window.location.assign(href);
+    window.location.assign(withBase(href));
   }
 
   return (

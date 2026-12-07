@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/base-path";
 const PUBLIC_PATHS = [
   "/",
   "/login",
@@ -30,7 +31,7 @@ export function isProtectedPath(pathname: string): boolean {
  * public host). The browser then resolves `/login` against its own origin.
  */
 export function unauthorizedLoginUrl(requestOrigin: string): URL {
-  const url = new URL("/login", requestOrigin);
+  const url = new URL(withBase("/login"), requestOrigin);
   url.searchParams.set("error", "unauthorized");
   return url;
 }

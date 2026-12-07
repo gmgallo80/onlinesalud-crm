@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/base-path";
 import { NextResponse, type NextRequest } from "next/server";
 
 import { db, isDbConfigured } from "@/db";
@@ -10,7 +11,7 @@ import { CalendarConnectionError, startGoogleAuth } from "@/services/google-cale
 export const dynamic = "force-dynamic";
 
 // Relative Location: resolved by the browser against the public origin (Plesk proxy).
-const local = (path: string) => new Response(null, { status: 303, headers: { Location: path, "Cache-Control": "no-store" } });
+const local = (path: string) => new Response(null, { status: 303, headers: { Location: withBase(path), "Cache-Control": "no-store" } });
 const back = (result: string) => local(`/admin/agenda/google?resultado=${result}`);
 
 /**

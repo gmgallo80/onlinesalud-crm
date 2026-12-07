@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/base-path";
 import Image from "next/image";
 
 import { cn } from "@/lib/utils";
@@ -15,8 +16,8 @@ type BrandLogoProps = {
 };
 
 const LOGO_SRC: Record<BrandLogoVariant, string> = {
-  light: "/brand/onbroker-logo-light.svg",
-  dark: "/brand/onbroker-logo-dark.svg",
+  light: withBase("/brand/onbroker-logo-light.svg"),
+  dark: withBase("/brand/onbroker-logo-dark.svg"),
 };
 
 /** Asset intrinsic size (220×40). Always preserve aspect-ratio. */

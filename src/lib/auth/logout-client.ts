@@ -1,6 +1,7 @@
+import { withBase } from "@/lib/base-path";
 import { LOGIN_PATH } from "@/lib/auth/logout-redirect";
 
-export const LOGOUT_ENDPOINT = "/api/auth/logout";
+export const LOGOUT_ENDPOINT = withBase("/api/auth/logout");
 
 export interface LogoutDeps {
   fetch: (input: string, init: RequestInit) => Promise<Response>;
