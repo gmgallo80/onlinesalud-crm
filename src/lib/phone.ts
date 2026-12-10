@@ -1,5 +1,5 @@
 /**
- * Canonical phone identity for ON BROKER CRM + WhatsApp Cloud API.
+ * Canonical phone identity for Opciones de Salud CRM + WhatsApp Cloud API.
  *
  * ## Storage / matching format
  * Digits only, no "+". Argentine mobiles compatible with WhatsApp:

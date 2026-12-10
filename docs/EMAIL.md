@@ -1,4 +1,4 @@
-# Email (SMTP) — ON BROKER CRM
+# Email (SMTP) — Opciones de Salud CRM
 
 Los vendedores envían emails desde la ficha de la oportunidad, a partir de plantillas editables.
 Cada envío queda registrado en la oportunidad (pestaña de emails) y como actividad.
@@ -11,7 +11,7 @@ Cada envío queda registrado en la oportunidad (pestaña de emails) y como activ
 | `smtp` | Envío real con nodemailer. Requiere `SMTP_HOST` y `EMAIL_FROM` (y `SMTP_PASSWORD` si hay `SMTP_USER`). Si falta algo, **cada envío falla a la vista** ("SMTP incompleto: falta …"); nunca se simula en silencio. |
 
 Variables: `SMTP_HOST`, `SMTP_PORT` (587), `SMTP_SECURE` (`true` solo para 465), `SMTP_USER`,
-`SMTP_PASSWORD`, `EMAIL_FROM` (`ON BROKER <cotizaciones@onlinesalud.com.ar>`),
+`SMTP_PASSWORD`, `EMAIL_FROM` (`Opciones de Salud <cotizaciones@onlinesalud.com.ar>`),
 `EMAIL_REPLY_TO` (opcional; si no está, las respuestas van al email del vendedor). El estado se
 ve en Configuración → Email. Cambiar variables requiere Restart App.
 
@@ -31,7 +31,7 @@ Variables (`{{variable}}`):
 | `nombre`, `apellido` | Del contacto |
 | `prepaga`, `plan`, `valor` | De la cotización cargada en la oportunidad (`valor` con formato `$ 185.000`) |
 | `vendedor`, `vendedor_email`, `vendedor_telefono` | De quien envía el email (o del vendedor asignado) |
-| `empresa` | Nombre de la organización (ON BROKER) |
+| `empresa` | Nombre de la organización (Opciones de Salud) |
 
 Si una variable no tiene dato, se avisa antes de enviar ("Variables sin dato: …").
 

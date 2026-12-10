@@ -1,4 +1,4 @@
-# WhatsApp Integration — ON BROKER CRM
+# WhatsApp Integration — Opciones de Salud CRM
 
 WhatsApp es un canal **nativo** del CRM vía **Meta WhatsApp Business Platform / Cloud API**.
 

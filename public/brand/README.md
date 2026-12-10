@@ -1,4 +1,4 @@
-# Marca ON BROKER
+# Marca Opciones de Salud
 
 - `onbroker-logo-dark.svg`: para fondos claros.
 - `onbroker-logo-light.svg`: para fondos oscuros.

@@ -113,7 +113,7 @@ describe("assistant simulator — safe playground", () => {
     const result = await runAssistantSimulation(null, {
       organizationId: "org-a",
       messageType: "text",
-      text: "¿Cuál es el horario de atención de ON BROKER?",
+      text: "¿Cuál es el horario de atención de Opciones de Salud?",
       persistRun: false,
       knowledgeDocs: [],
     });
@@ -375,7 +375,7 @@ describe("assistant simulator — safe playground", () => {
     const result = await runAssistantSimulation(null, {
       organizationId: "org-a",
       messageType: "text",
-      text: "¿Cuál es el horario de atención de ON BROKER?",
+      text: "¿Cuál es el horario de atención de Opciones de Salud?",
       persistRun: false,
       knowledgeDocs: [],
       simulationAi: badAi as never,

@@ -7,7 +7,7 @@ import * as settingsStore from "../settings-store";
 import { createKnowledgeDocument, saveAssistantOrgSettings } from "../settings-store";
 import { processInboundForAI } from "@/services/ai-assistant";
 
-const { sendText, chat } = vi.hoisted(() => ({ sendText: vi.fn(async () => ({ messageId: "trial-fixture", status: "sent" })), chat: vi.fn(async () => ({ content: "Hola, soy el asistente de ON BROKER. ¿En qué puedo ayudarte?", provider: "test", model: "test", usage: {} })) }));
+const { sendText, chat } = vi.hoisted(() => ({ sendText: vi.fn(async () => ({ messageId: "trial-fixture", status: "sent" })), chat: vi.fn(async () => ({ content: "Hola, soy el asistente de Opciones de Salud. ¿En qué puedo ayudarte?", provider: "test", model: "test", usage: {} })) }));
 vi.mock("@/integrations/ai", async () => {
   const actual = await vi.importActual<typeof import("@/integrations/ai")>("@/integrations/ai");
   const provider = { name: "test", chat };
@@ -41,7 +41,7 @@ describe.runIf(isDbConfigured())("WhatsApp trial with isolated records and a fak
     const [org] = await db.insert(organizations).values({ name: "WhatsApp Trial Test", slug: `trial-${crypto.randomUUID()}` }).returning();
     orgId = org.id;
     [{ id: advisorId }] = await db.insert(users).values({ organizationId: orgId, email: `trial-${crypto.randomUUID()}@example.invalid`, fullName: "Asesor ficticio", role: "ADMIN" }).returning();
-    await createKnowledgeDocument(db, { organizationId: orgId, title: "Reglas de prueba", body: "ON BROKER asesora en prepagas y derivación de aportes. No confirmar precios ni coberturas sin un asesor.", status: "ACTIVE" });
+    await createKnowledgeDocument(db, { organizationId: orgId, title: "Reglas de prueba", body: "Opciones de Salud asesora en prepagas y derivación de aportes. No confirmar precios ni coberturas sin un asesor.", status: "ACTIVE" });
     [{ id: contactId }] = await db.insert(contacts).values({ organizationId: orgId, firstName: "Prueba ficticia", phone: PHONE }).returning();
     [{ id: conversationId }] = await db.insert(conversations).values({ organizationId: orgId, contactId, mode: "AI_ACTIVE" }).returning();
   });

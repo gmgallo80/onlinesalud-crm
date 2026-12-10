@@ -4,7 +4,7 @@ import { LegalContact } from "../legal-contact";
 
 export const metadata: Metadata = {
   title: "Política de privacidad",
-  description: "Política de privacidad y tratamiento de datos personales de ON BROKER.",
+  description: "Política de privacidad y tratamiento de datos personales de Opciones de Salud.",
 };
 
 export default function PrivacyPage() {
@@ -17,7 +17,7 @@ export default function PrivacyPage() {
         <section>
           <h2 className="text-lg font-semibold text-foreground">1. Responsable</h2>
           <p>
-            ON BROKER (&quot;ON BROKER&quot;) es responsable de los datos personales que nos enviás cuando
+            Opciones de Salud es responsable de los datos personales que nos enviás cuando
             consultás por planes de medicina prepaga por WhatsApp, formularios web, email o teléfono.
           </p>
         </section>

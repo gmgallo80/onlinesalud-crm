@@ -34,13 +34,13 @@ export function appointmentUrl(appUrl: string, id: string): string {
 }
 
 function descriptionHeader(a: Pick<EventSource, "type" | "status">): string {
-  return `${TYPE_LABELS[a.type]} · ${STATUS_LABELS[a.status]} — ON BROKER CRM`;
+  return `${TYPE_LABELS[a.type]} · ${STATUS_LABELS[a.status]} — Opciones de Salud CRM`;
 }
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const alternatives = (labels: Record<string, string>) => Object.values(labels).map(escape).join("|");
 /** The CRM line Google may hand back as plain text or as HTML after an edit in its UI. */
-const HEADER_AT_START = new RegExp(`^(?:${alternatives(TYPE_LABELS)}) · (?:${alternatives(STATUS_LABELS)}) — ON BROKER CRM(?=\\n|<br|$)`);
+const HEADER_AT_START = new RegExp(`^(?:${alternatives(TYPE_LABELS)}) · (?:${alternatives(STATUS_LABELS)}) — (?:Opciones de Salud|ON BROKER) CRM(?=\\n|<br|$)`);
 
 export function buildEventBody(a: EventSource, appUrl: string, eventId?: string): EventWrite {
   const body: EventWrite = {

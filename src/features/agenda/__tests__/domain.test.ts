@@ -71,7 +71,7 @@ describe("Google event", () => {
   });
 
   describe("update body", () => {
-    const header = "Reunión · Confirmada — ON BROKER CRM";
+    const header = "Reunión · Confirmada — Opciones de Salud CRM";
     const link = "Ver en el CRM (requiere iniciar sesión): https://crm.example/admin/agenda/0b0e5c55-0000-4000-8000-000000000001";
     const remote = {
       id: "crmabc",
@@ -106,7 +106,7 @@ describe("Google event", () => {
         sequence: 2,
         status: "confirmed",
         summary: "Reunión reprogramada",
-        description: `Reunión · Realizada — ON BROKER CRM\n${link}\nLlevar la cotización impresa.`,
+        description: `Reunión · Realizada — Opciones de Salud CRM\n${link}\nLlevar la cotización impresa.`,
         location: "Cabildo 1000",
         start: { dateTime: "2026-10-21T18:00:00.000Z", timeZone: "America/Argentina/Buenos_Aires" },
         end: { dateTime: "2026-10-21T19:30:00.000Z", timeZone: "America/Argentina/Buenos_Aires" },
@@ -130,7 +130,7 @@ describe("Google event", () => {
       expect("description" in replaceManagedFields(withoutDescription, appt)).toBe(false);
       // Google's editor may hand the text back as HTML.
       const html = replaceManagedFields({ ...remote, description: `${header}<br>${link}<br><b>ojo</b>` }, { ...appt, type: "MEETING" });
-      expect(html.description).toBe(`Reunión · Confirmada — ON BROKER CRM<br>${link}<br><b>ojo</b>`);
+      expect(html.description).toBe(`Reunión · Confirmada — Opciones de Salud CRM<br>${link}<br><b>ojo</b>`);
     });
 
     it("clears the location from the CRM and drops recurrence and all-day dates when restoring", () => {

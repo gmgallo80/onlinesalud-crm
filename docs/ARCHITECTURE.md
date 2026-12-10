@@ -1,8 +1,8 @@
-# Arquitectura — ON BROKER CRM
+# Arquitectura — Opciones de Salud CRM
 
 ## Qué es
 
-CRM comercial para la venta de medicina prepaga de ON BROKER. Entran leads por WhatsApp, Meta
+CRM comercial para la venta de medicina prepaga de Opciones de Salud. Entran leads por WhatsApp, Meta
 Ads y el formulario web; el vendedor califica (grupo familiar, ingreso, zona), cotiza contra el
 catálogo de prepagas y planes, pide la documentación, envía el alta a la prepaga y registra el
 resultado. Base técnica copiada del CRM `crecer`, sin nada inmobiliario.

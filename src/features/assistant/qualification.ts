@@ -70,7 +70,7 @@ export function quoteExactPriceIntro(nextAsk: string): string {
 }
 
 export function quoteReadyForAdvisorReply(): string {
-  return "¡Gracias! Con estos datos un asesor de ON BROKER te va a preparar la cotización con las mejores opciones y te escribe por acá.";
+  return "¡Gracias! Con estos datos un asesor de Opciones de Salud te va a preparar la cotización con las mejores opciones y te escribe por acá.";
 }
 
 export function shouldRunQuoteQualification(intent: AssistantIntent): boolean {

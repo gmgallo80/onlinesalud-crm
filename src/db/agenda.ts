@@ -4,7 +4,7 @@ import { contacts, leads, organizations, tasks, users } from "./schema";
 
 /**
  * One Google Workspace account per CRM user. Tokens are sealed server-side and
- * wiped on disconnect; the row (and the "ON BROKER CRM" calendar id) is kept so a
+ * wiped on disconnect; the row (and the "Opciones de Salud CRM" calendar id) is kept so a
  * reconnect reuses the same calendar and the CRM history stays intact.
  */
 export const googleCalendarConnections = pgTable("google_calendar_connections", {

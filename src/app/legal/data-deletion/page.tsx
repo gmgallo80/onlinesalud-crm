@@ -5,7 +5,7 @@ import { LegalContact } from "../legal-contact";
 
 export const metadata: Metadata = {
   title: "Eliminación de datos personales",
-  description: "Cómo solicitar la eliminación de los datos personales almacenados por ON BROKER.",
+  description: "Cómo solicitar la eliminación de los datos personales almacenados por Opciones de Salud.",
 };
 
 export default function DataDeletionPage() {
@@ -16,7 +16,7 @@ export default function DataDeletionPage() {
       <div className="mt-8 space-y-6 text-sm leading-relaxed text-muted-foreground">
         <section>
           <p>
-            Podés pedir que ON BROKER elimine los datos personales que guardamos sobre vos: datos de contacto,
+            Podés pedir que Opciones de Salud elimine los datos personales que guardamos sobre vos: datos de contacto,
             consultas, cotizaciones y mensajes de WhatsApp vinculados a nuestro CRM.
           </p>
         </section>

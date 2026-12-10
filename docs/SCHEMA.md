@@ -1,4 +1,4 @@
-# Base de datos — ON BROKER CRM
+# Base de datos — Opciones de Salud CRM
 
 PostgreSQL + Drizzle. Fuente de verdad: `src/db/schema.ts`, `src/db/contact-records.ts`,
 `src/db/agenda.ts`; enums en `src/db/enums.ts`. Migración inicial: `src/db/migrations/0000_init.sql`

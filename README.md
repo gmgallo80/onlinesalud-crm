@@ -1,6 +1,6 @@
-# ON BROKER CRM
+# Opciones de Salud CRM
 
-CRM comercial para la venta de **medicina prepaga** de ON BROKER: leads de WhatsApp, Meta Ads y
+CRM comercial para la venta de **medicina prepaga** de Opciones de Salud: leads de WhatsApp, Meta Ads y
 formulario web, pipeline de cotización hasta el alta, catálogo de prepagas y planes, bandeja de
 WhatsApp, asistente IA que califica y deriva, emails con plantillas y reportes de conversión.
 
@@ -103,7 +103,7 @@ npm run kb:import -- --execute                          # carga como BORRADOR
 npm run kb:import -- --execute --only-policies          # solo las políticas base del asistente
 ```
 
-Los documentos entran como **borrador**: alguien de ON BROKER los revisa y activa en
+Los documentos entran como **borrador**: alguien de Opciones de Salud los revisa y activa en
 Asistente IA → Base de conocimiento.
 
 ## Scripts

@@ -173,7 +173,7 @@ export default async function SettingsPage() {
             </CardHeader>
             <CardContent className="space-y-3 text-sm">
               <SettingsRow label="Nombre">
-                {org?.name ?? "ON BROKER (demo)"}
+                {org?.name ?? "Opciones de Salud (demo)"}
               </SettingsRow>
               <SettingsRow label="Slug">
                 {org?.slug ?? env.NEXT_PUBLIC_ORG_SLUG}

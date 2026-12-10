@@ -1,6 +1,6 @@
 /**
  * Initial catalog of providers (prepagas) and plans, taken from the plan
- * pages of the ON BROKER intranet. Editable in Configuración → Prepagas.
+ * pages of the Opciones de Salud intranet. Editable in Configuración → Prepagas.
  */
 export const DEFAULT_HEALTH_PROVIDERS: { name: string; slug: string; plans: string[] }[] = [
   { name: "Medifé", slug: "medife", plans: ["Indie", "Bronce Classic", "Bronce", "Plata", "Oro", "Platinum"] },

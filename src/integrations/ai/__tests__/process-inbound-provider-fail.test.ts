@@ -126,7 +126,7 @@ describe("processInboundForAI provider fail-closed", () => {
       conversationId: "conv-1",
       contactId: "contact-1",
       leadId: null,
-      inboundText: "¿Cuál es el horario de atención de ON BROKER?",
+      inboundText: "¿Cuál es el horario de atención de Opciones de Salud?",
       messageType: "text",
     });
 

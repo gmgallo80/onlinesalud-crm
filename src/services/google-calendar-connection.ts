@@ -8,7 +8,7 @@
  * - One Google account ↔ one CRM user. Nobody can attach or take over another
  *   user's connection: every operation acts on the caller's own row.
  * - Disconnecting revokes and wipes tokens but keeps the CRM history and the
- *   calendar id, so a reconnect reuses the same "ON BROKER CRM" calendar.
+ *   calendar id, so a reconnect reuses the same "Opciones de Salud CRM" calendar.
  */
 import { and, eq, gte, ne, sql } from "drizzle-orm";
 

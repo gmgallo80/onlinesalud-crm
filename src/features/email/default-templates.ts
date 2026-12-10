@@ -3,7 +3,7 @@ export const DEFAULT_EMAIL_TEMPLATES = [
   {
     key: "cotizacion",
     name: "Envío de cotización",
-    subject: "Tu cotización de {{prepaga}} — ON BROKER",
+    subject: "Tu cotización de {{prepaga}} — Opciones de Salud",
     body: `Hola {{nombre}}:
 
 Gracias por tu consulta. Te compartimos la cotización que preparamos:
@@ -50,7 +50,7 @@ Saludos,
 
 ¡Tu alta en {{prepaga}} fue aprobada! En los próximos días vas a recibir la información de tu credencial.
 
-Gracias por confiar en ON BROKER. Cualquier consulta, estamos para ayudarte.
+Gracias por confiar en Opciones de Salud. Cualquier consulta, estamos para ayudarte.
 
 Saludos,
 {{vendedor}}

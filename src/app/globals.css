@@ -3,7 +3,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
-  ON BROKER brand tokens — same palette as the intranet.
+  Opciones de Salud brand tokens — same palette as the intranet.
   Brand teal is the accent; surfaces stay neutral.
 */
 :root {

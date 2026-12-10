@@ -1,5 +1,5 @@
 /**
- * Google → CRM: incremental sync of each "ON BROKER CRM" calendar with sync
+ * Google → CRM: incremental sync of each "Opciones de Salud CRM" calendar with sync
  * tokens (full resync on 410), plus push-channel renewal and the webhook
  * handler. Notifications only schedule a sync; polling remains the safety net
  * because Google does not guarantee delivery.

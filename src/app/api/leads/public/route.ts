@@ -128,7 +128,7 @@ export async function POST(request: Request) {
     return NextResponse.json({
       ok: true,
       leadId: result.leadId,
-      message: "¡Gracias! Un asesor de ON BROKER te va a contactar con tu cotización.",
+      message: "¡Gracias! Un asesor de Opciones de Salud te va a contactar con tu cotización.",
     });
   } catch (err) {
     logger.error("public_lead.failed", { error: err instanceof Error ? err.name : "unknown" });

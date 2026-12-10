@@ -3,7 +3,7 @@ import { env } from "@/lib/env";
 export const SCOPE_CALENDAR_APP = "https://www.googleapis.com/auth/calendar.app.created";
 export const SCOPE_FREEBUSY = "https://www.googleapis.com/auth/calendar.freebusy";
 export const CONNECT_SCOPES = ["openid", "email", SCOPE_CALENDAR_APP] as const;
-export const CRM_CALENDAR_NAME = "ON BROKER CRM";
+export const CRM_CALENDAR_NAME = "Opciones de Salud CRM";
 
 export const CALLBACK_PATH = "/api/integrations/google-calendar/callback";
 export const WEBHOOK_PATH = "/api/webhooks/google-calendar";

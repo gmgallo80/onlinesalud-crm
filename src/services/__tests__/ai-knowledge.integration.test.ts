@@ -28,7 +28,7 @@ describe.runIf(isDbConfigured())("production generation uses knowledge",()=>{
     await db.insert(messages).values(Array.from({length:25},(_,i)=>({organizationId:orgId,conversationId,direction:"INBOUND" as const,senderType:"CONTACT" as const,body:`mensaje ${i}`,createdAt:new Date(Date.now()-(25-i)*1000)})));
   });
   afterAll(async()=>{if(orgId) await db.delete(organizations).where(eq(organizations.id,orgId));});
-  const run = ()=>processInboundForAI(db,{organizationId:orgId,contactId,conversationId,leadId:null,inboundText:"¿Cómo trabaja ON BROKER?"});
+  const run = ()=>processInboundForAI(db,{organizationId:orgId,contactId,conversationId,leadId:null,inboundText:"¿Cómo trabaja Opciones de Salud?"});
   it("OFF never calls the model",async()=>{
     await run();
     expect(chat).not.toHaveBeenCalled();

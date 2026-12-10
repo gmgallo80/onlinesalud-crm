@@ -101,7 +101,7 @@ describe.runIf(run)("WhatsApp inbound opportunity selection", () => {
     if (!org) {
       [org] = await db
         .insert(organizations)
-        .values({ name: "ON BROKER Test", slug: env.NEXT_PUBLIC_ORG_SLUG })
+        .values({ name: "Opciones de Salud Test", slug: env.NEXT_PUBLIC_ORG_SLUG })
         .returning();
     }
     orgId = org.id;

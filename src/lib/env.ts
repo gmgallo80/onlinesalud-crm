@@ -91,7 +91,7 @@ const envSchema = z.object({
     .transform((v) => v === "1" || v === "true"),
   SMTP_USER: z.string().optional(),
   SMTP_PASSWORD: z.string().optional(),
-  /** Sender, e.g. "ON BROKER <ventas@onlinesalud.com.ar>". */
+  /** Sender, e.g. "Opciones de Salud <ventas@onlinesalud.com.ar>". */
   EMAIL_FROM: z.string().optional(),
   /** Optional Reply-To. When empty, replies go to the seller's email if known. */
   EMAIL_REPLY_TO: z.string().optional(),

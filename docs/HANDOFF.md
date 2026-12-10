@@ -6,11 +6,11 @@ público, las claves viven solo en Plesk.
 
 ## Qué es
 
-> **Marca:** desde el 05/12/2026 el CRM usa la marca **ON BROKER** (igual que la intranet): logo
+> **Marca:** desde el 05/12/2026 el CRM usa la marca **Opciones de Salud** (igual que la intranet): logo
 > "ON" en bloque verde azulado + "BROKER", en pantallas, IA, mails y plantillas de WhatsApp. El slug
 > de la organización sigue siendo `onlinesalud` y el dominio no cambió.
 
-CRM para la venta de medicina prepaga de **ON BROKER**, construido a partir del CRM `crecer`
+CRM para la venta de medicina prepaga de **Opciones de Salud**, construido a partir del CRM `crecer`
 (`gmgallo80/crecer`) sacando todo lo inmobiliario. Ver [`README.md`](../README.md) y
 [`ARCHITECTURE.md`](./ARCHITECTURE.md).
 
@@ -69,7 +69,7 @@ CRM para la venta de medicina prepaga de **ON BROKER**, construido a partir del 
   `scripts/gen-dark-theme.py` al final de `globals.css`; si se usan colores nuevos, regenerarlo.
 - **Etiquetas de contactos:** grupos y etiquetas en Configuración → Etiquetas (ADMIN/MANAGER);
   cualquier usuario con acceso al contacto y permiso comercial las asigna desde la ficha; filtro
-  por etiqueta en Contactos. Migración `0001_contact_tags_onbroker` (también renombra a ON BROKER
+  por etiqueta en Contactos. Migración `0001_contact_tags_onbroker` (también renombra a Opciones de Salud
   la organización, plantillas de mail y borradores de la KB).
 
 ## Dominio (desde 07/12/2026)
@@ -187,7 +187,7 @@ npm run typecheck && npm test && npm run build
 Copiar y pegar en un chat nuevo (Claude Code o claude.ai con el repo conectado):
 
 ```text
-Estoy trabajando en el CRM de ON BROKER (venta de medicina prepaga), repo
+Estoy trabajando en el CRM de Opciones de Salud (venta de medicina prepaga), repo
 github.com/gmgallo80/onlinesalud-crm, rama main. Antes de hacer nada:
 1. Leé docs/HANDOFF.md (estado completo, decisiones, producción y pendientes),
    AGENTS.md (Next.js 16 con cambios: consultar node_modules/next/dist/docs/ antes de

@@ -44,7 +44,7 @@ export function AdminHeader({ user, onMenuClick }: AdminHeaderProps) {
           </Button>
         ) : null}
         <p className="truncate text-sm font-medium text-zinc-900 md:hidden">
-          ON BROKER CRM
+          Opciones de Salud CRM
         </p>
         <GlobalSearch />
         <PresencePing />

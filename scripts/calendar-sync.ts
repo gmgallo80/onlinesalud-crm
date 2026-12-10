@@ -30,7 +30,7 @@ async function acceptNewKey(tokenKey: string, confirmArg: string | undefined) {
       [
         "No se modificó nada.",
         "Con --confirm=<no descifrables>, SOLO esas conexiones pasan a 'Requiere reconexión' y se descartan sus tokens cifrados ilegibles.",
-        "Se conservan la conexión, la cuenta de Google, el calendario «ON BROKER CRM», las citas, el historial y los eventos ya creados en Google.",
+        "Se conservan la conexión, la cuenta de Google, el calendario «Opciones de Salud CRM», las citas, el historial y los eventos ya creados en Google.",
         "El permiso en Google no se revoca (el token no se puede leer): cada usuario reconecta desde Agenda → Google Calendar.",
         "Si la clave correcta es la anterior, NO confirmar: restaurarla en el panel y en la tarea programada.",
       ].join("\n")

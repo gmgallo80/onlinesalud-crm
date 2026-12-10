@@ -29,7 +29,7 @@ function portWithOrg() {
   });
 }
 
-describe("ON BROKER KB seed manifest", () => {
+describe("Opciones de Salud KB seed manifest", () => {
   it("defines 8 categories and 5 documents with unique seedKeys", () => {
     expect(KB_BASE_CATEGORIES).toHaveLength(8);
     expect(KB_BASE_DOCUMENTS).toHaveLength(5);

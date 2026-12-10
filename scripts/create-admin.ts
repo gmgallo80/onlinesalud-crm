@@ -50,7 +50,7 @@ async function main() {
   try {
     let [org] = await db.select().from(schema.organizations).where(eq(schema.organizations.slug, slug));
     if (!org) {
-      [org] = await db.insert(schema.organizations).values({ name: "ON BROKER", slug }).returning();
+      [org] = await db.insert(schema.organizations).values({ name: "Opciones de Salud", slug }).returning();
       console.log(`Organización creada: ${slug}`);
     } else {
       console.log(`Organización existente: ${slug}`);
