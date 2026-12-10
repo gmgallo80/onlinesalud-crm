@@ -77,13 +77,14 @@ describe("responsive contracts", () => {
     expect(settings).toContain("flex-col gap-1 sm:flex-row");
   });
 
-  it("brand system uses ON BROKER logo assets and tokens", () => {
+  it("brand system uses the Opciones de Salud logo and tokens", () => {
     const logo = readSrc("components/brand/brand-logo.tsx");
     const globals = readSrc("app/globals.css");
     const layout = readSrc("app/layout.tsx");
     const sidebar = readSrc("components/admin/sidebar.tsx");
-    expect(logo).toContain("onbroker-logo-light.svg");
-    expect(logo).toContain("onbroker-logo-dark.svg");
+    expect(logo).toContain('aria-label="Opciones de Salud"');
+    expect(logo).toContain("--font-logo");
+    expect(layout).toContain("--font-logo");
     expect(logo).not.toContain("brightness-0");
     expect(globals).toContain("--brand-accent");
     expect(globals).toContain("--brand-red");

@@ -1,6 +1,6 @@
 import { withBase } from "@/lib/base-path";
 import type { Metadata, Viewport } from "next";
-import { Montserrat, Nunito_Sans } from "next/font/google";
+import { Montserrat, Nunito, Nunito_Sans } from "next/font/google";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 
 import "./globals.css";
@@ -15,6 +15,13 @@ const displayFont = Nunito_Sans({
   variable: "--font-display",
   subsets: ["latin"],
   weight: ["600", "700", "800"],
+  display: "swap",
+});
+
+const logoFont = Nunito({
+  variable: "--font-logo",
+  subsets: ["latin"],
+  weight: ["600", "900"],
   display: "swap",
 });
 
@@ -49,7 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="es"
       suppressHydrationWarning
-      className={`${displayFont.variable} ${bodyFont.variable} h-full antialiased`}
+      className={`${displayFont.variable} ${logoFont.variable} ${bodyFont.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans font-normal">
         <ThemeProvider>{children}</ThemeProvider>

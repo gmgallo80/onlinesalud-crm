@@ -42,7 +42,7 @@ export default async function LoginPage({
     <div className="flex min-h-dvh items-center justify-center bg-brand-black px-4 py-8 pb-[max(2rem,env(safe-area-inset-bottom))]">
       <div className="w-full max-w-md space-y-8">
         <div className="flex flex-col items-center text-center">
-          <BrandLogo variant="light" priority className="h-14 w-auto md:h-16" />
+          <BrandLogo variant="light" priority className="h-10 w-auto md:h-12" />
           <p className="mt-6 text-sm font-light tracking-wide text-white/65">
             Accedé al panel comercial
           </p>
