@@ -4,7 +4,7 @@ import type { Database } from "@/db";
 import { automationExecutions, automationRules } from "@/db/automation";
 import { contactTagAssignments, contactTagGroups, contactTags } from "@/db/contact-tags";
 import { contacts, emailTemplates, leads, tasks } from "@/db/schema";
-import { matchesEvent, parseAction, parseTrigger, type ActionConfig, type TriggerConfig } from "@/features/automation/types";
+import { matchesEvent, parseAction, parseTrigger, requiredTag, type ActionConfig, type TriggerConfig } from "@/features/automation/types";
 import { isTemplateKey } from "@/integrations/whatsapp/templates";
 import { logger } from "@/lib/logger";
 
@@ -111,6 +111,12 @@ export async function executeAction(db: Database, orgId: string, action: ActionC
   }
 }
 
+async function contactHasTag(db: Database, orgId: string, contactId: string, tagId: string): Promise<boolean> {
+  const [hit] = await db.select({ id: contactTagAssignments.tagId }).from(contactTagAssignments)
+    .where(and(eq(contactTagAssignments.organizationId, orgId), eq(contactTagAssignments.contactId, contactId), eq(contactTagAssignments.tagId, tagId))).limit(1);
+  return Boolean(hit);
+}
+
 async function activeRules(db: Database, orgId: string, triggerType: string): Promise<Rule[]> {
   return db.select().from(automationRules)
     .where(and(eq(automationRules.organizationId, orgId), eq(automationRules.triggerType, triggerType), eq(automationRules.isActive, true)));
@@ -147,6 +153,10 @@ export async function runAutomations(db: Database, orgId: string, event: Automat
     for (const rule of rules) {
       const c = configs(rule);
       if (!c || !matchesEvent(c.trigger, event)) continue;
+      // "Solo si el contacto tiene la etiqueta…": not recorded, so a new opportunity still runs
+      // when the tag arrives later (the periodic pass re-checks the last 2 days).
+      const tag = requiredTag(c.trigger);
+      if (tag && !(await contactHasTag(db, orgId, target.contactId, tag))) continue;
       if (event.type === "LEAD_CREATED") {
         // Only opportunities that arrived after the rule was created.
         if (leadCreatedAt && leadCreatedAt < rule.createdAt) continue;
@@ -174,9 +184,13 @@ export async function runScheduledAutomations(db: Database, orgId: string, now =
     const before = new Date(now.getTime() - c.trigger.days * 86_400_000);
     const firedAfterMove = db.select({ x: sql`1` }).from(automationExecutions)
       .where(and(eq(automationExecutions.ruleId, rule.id), eq(automationExecutions.leadId, leads.id), sql`${automationExecutions.createdAt} >= ${lastMovement}`));
+    const tag = requiredTag(c.trigger);
+    const hasTag = tag
+      ? sql`exists (${db.select({ x: sql`1` }).from(contactTagAssignments).where(and(eq(contactTagAssignments.contactId, leads.contactId), eq(contactTagAssignments.tagId, tag)))})`
+      : sql`true`;
     const stale = await db.select({ id: leads.id, contactId: leads.contactId }).from(leads)
       .where(and(eq(leads.organizationId, orgId), isNull(leads.archivedAt), eq(leads.commercialClassification, "LEAD"),
-        sql`${leads.stage}::text = ${c.trigger.stage}`, lt(lastMovement, before), sql`not exists (${firedAfterMove})`))
+        sql`${leads.stage}::text = ${c.trigger.stage}`, lt(lastMovement, before), sql`not exists (${firedAfterMove})`, hasTag))
       .limit(200);
     for (const l of stale) await runRule(db, orgId, rule, c.action, { leadId: l.id, contactId: l.contactId });
   }

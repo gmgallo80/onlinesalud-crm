@@ -24,11 +24,14 @@ type LeadStage = (typeof LEAD_STAGES)[number];
 type TaskType = (typeof TASK_TYPES)[number];
 type TaskPriority = (typeof TASK_PRIORITIES)[number];
 
+/** Optional condition: the rule only runs if the contact has this tag. */
+type WithTag = { withTag?: string };
+
 export type TriggerConfig =
-  | { type: "LEAD_CREATED"; source: string | null }
-  | { type: "STAGE_ENTERED"; stage: LeadStage }
+  | ({ type: "LEAD_CREATED"; source: string | null } & WithTag)
+  | ({ type: "STAGE_ENTERED"; stage: LeadStage } & WithTag)
   | { type: "TAG_ADDED"; tagId: string }
-  | { type: "IDLE_IN_STAGE"; stage: LeadStage; days: number };
+  | ({ type: "IDLE_IN_STAGE"; stage: LeadStage; days: number } & WithTag);
 
 export type ActionConfig =
   | { type: "CREATE_TASK"; taskType: TaskType; title: string; dueInHours: number; priority: TaskPriority }
@@ -49,11 +52,18 @@ function oneOf<T extends string>(v: unknown, list: readonly T[], what: string): 
   return s as T;
 }
 
+function withTag(raw: Record<string, unknown>): WithTag {
+  const id = str(raw.withTag);
+  if (!id) return {};
+  if (!UUID.test(id)) throw new Error("Etiqueta del contacto inválida");
+  return { withTag: id };
+}
+
 /** Validates a trigger from the form (strings) or from the stored JSON. */
 export function parseTrigger(type: unknown, raw: Record<string, unknown>): TriggerConfig {
   const t = oneOf(type, TRIGGER_TYPES, "Disparador");
-  if (t === "LEAD_CREATED") return { type: t, source: str(raw.source) || null };
-  if (t === "STAGE_ENTERED") return { type: t, stage: oneOf(raw.stage, LEAD_STAGES, "Etapa") };
+  if (t === "LEAD_CREATED") return { type: t, source: str(raw.source) || null, ...withTag(raw) };
+  if (t === "STAGE_ENTERED") return { type: t, stage: oneOf(raw.stage, LEAD_STAGES, "Etapa"), ...withTag(raw) };
   if (t === "TAG_ADDED") {
     const tagId = str(raw.tagId);
     if (!UUID.test(tagId)) throw new Error("Elegí la etiqueta");
@@ -61,7 +71,12 @@ export function parseTrigger(type: unknown, raw: Record<string, unknown>): Trigg
   }
   const days = Number(raw.days);
   if (!Number.isInteger(days) || days < 1 || days > 365) throw new Error("Días: de 1 a 365");
-  return { type: t, stage: oneOf(raw.stage, LEAD_STAGES, "Etapa"), days };
+  return { type: t, stage: oneOf(raw.stage, LEAD_STAGES, "Etapa"), days, ...withTag(raw) };
+}
+
+/** The tag the contact must have for the rule to run (none = any contact). */
+export function requiredTag(trigger: TriggerConfig): string | null {
+  return trigger.type === "TAG_ADDED" ? null : trigger.withTag ?? null;
 }
 
 export function parseAction(type: unknown, raw: Record<string, unknown>): ActionConfig {

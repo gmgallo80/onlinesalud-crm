@@ -53,9 +53,9 @@ export function RuleBuilder({ options, initial, onDone }: { options: BuilderOpti
       {opts.map((o) => <option key={o.value} value={o.value} disabled={o.disabled}>{o.label}</option>)}
     </select>
   );
-  const tagSelect = (value: string, onChange: (v: string) => void) => (
+  const tagSelect = (value: string, onChange: (v: string) => void, placeholder = "Elegí una etiqueta") => (
     <select className={field} value={value} onChange={(e) => onChange(e.target.value)}>
-      <option value="">Elegí una etiqueta</option>
+      <option value="">{placeholder}</option>
       {options.tags.map((g) => (
         <optgroup key={g.group} label={g.group}>
           {g.options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
@@ -99,6 +99,12 @@ export function RuleBuilder({ options, initial, onDone }: { options: BuilderOpti
             <label className={label}>Días sin movimiento<input type="number" min={1} max={365} className={field} value={d.trigger.days ?? ""} onChange={(e) => setT("days", e.target.value)} /></label>
           ) : null}
           {d.triggerType === "TAG_ADDED" ? <label className={label}>Etiqueta{tagSelect(d.trigger.tagId ?? "", (v) => setT("tagId", v))}</label> : null}
+          {d.triggerType !== "TAG_ADDED" ? (
+            <label className={label}>
+              Solo si el contacto tiene la etiqueta
+              {tagSelect(d.trigger.withTag ?? "", (v) => setT("withTag", v), "Cualquier contacto (sin filtrar)")}
+            </label>
+          ) : null}
         </fieldset>
         <fieldset className="space-y-3 rounded-lg border border-border p-4">
           <legend className="px-1 text-sm font-semibold">Entonces…</legend>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { isSelfLoop, matchesEvent, parseAction, parseAudience, parseTrigger } from "../types";
+import { isSelfLoop, matchesEvent, parseAction, parseAudience, parseTrigger, requiredTag } from "../types";
 
 const TAG = "11111111-1111-4111-8111-111111111111";
 const TAG2 = "22222222-2222-4222-8222-222222222222";
@@ -13,6 +13,11 @@ describe("automation config", () => {
     expect(() => parseTrigger("TAG_ADDED", { tagId: "x" })).toThrow();
     expect(() => parseTrigger("IDLE_IN_STAGE", { stage: "QUOTED", days: 0 })).toThrow();
     expect(() => parseTrigger("NOPE", {})).toThrow();
+    expect(parseTrigger("LEAD_CREATED", { source: "", withTag: TAG })).toEqual({ type: "LEAD_CREATED", source: null, withTag: TAG });
+    expect(parseTrigger("IDLE_IN_STAGE", { stage: "QUOTED", days: 2, withTag: "" })).toEqual({ type: "IDLE_IN_STAGE", stage: "QUOTED", days: 2 });
+    expect(() => parseTrigger("STAGE_ENTERED", { stage: "QUOTED", withTag: "x" })).toThrow();
+    expect(requiredTag(parseTrigger("STAGE_ENTERED", { stage: "QUOTED", withTag: TAG }))).toBe(TAG);
+    expect(requiredTag(parseTrigger("TAG_ADDED", { tagId: TAG, withTag: TAG2 }))).toBeNull();
   });
 
   it("parses actions with defaults", () => {

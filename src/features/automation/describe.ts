@@ -18,6 +18,7 @@ export function describeRule(triggerType: string, triggerConfig: Record<string, 
       : t.type === "STAGE_ENTERED" ? `Cuando pasa a ${n.stage(t.stage)}`
       : t.type === "TAG_ADDED" ? `Cuando se agrega la etiqueta ${n.tag(t.tagId)}`
       : `Cuando lleva ${t.days} días sin movimiento en ${n.stage(t.stage)}`;
+    if (t.type !== "TAG_ADDED" && t.withTag) when += ` y el contacto tiene la etiqueta ${n.tag(t.withTag)}`;
   } catch {
     when = TRIGGER_LABELS[triggerType as keyof typeof TRIGGER_LABELS] ?? "Disparador inválido";
   }
