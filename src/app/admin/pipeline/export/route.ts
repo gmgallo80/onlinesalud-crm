@@ -27,7 +27,7 @@ export async function GET(request: Request) {
   const lines = [head, ...cards.map((c) => [
     [c.firstName, c.lastName].filter(Boolean).join(" "),
     c.phone,
-    c.column === "NO_RESPONSE" ? "Nunca respondieron" : c.column === "DISCARDED" ? "Descartados" : labels[c.stage],
+    c.column === "RECONTACTED" ? "Recontactados" : c.column === "NO_RESPONSE" ? "Nunca respondieron" : c.column === "DISCARDED" ? "Descartados" : labels[c.stage],
     formatDateTime(c.createdAt),
     c.assigneeName ?? "",
     c.source ?? "",

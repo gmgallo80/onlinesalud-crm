@@ -39,5 +39,7 @@ describe("automation config", () => {
   it("parses audiences", () => {
     expect(parseAudience({ include: [TAG, TAG], exclude: [TAG, TAG2], match: "all" })).toEqual({ include: [TAG], exclude: [TAG2], match: "all", includeArchived: false });
     expect(() => parseAudience({ include: [] })).toThrow();
+    expect(parseAudience({ include: [], segments: ["NO_RESPONSE", "ARCHIVED", "NOPE", "ARCHIVED"] })).toEqual({ include: [], exclude: [], match: "any", includeArchived: false, segments: ["NO_RESPONSE", "ARCHIVED"] });
+    expect(() => parseAudience({ include: [], segments: ["NOPE"] })).toThrow();
   });
 });

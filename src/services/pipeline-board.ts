@@ -11,7 +11,7 @@ import { isIncomeType, type LeadStage } from "@/types";
 /** Won opportunities stay on the board for this many days after their last change. */
 export const WON_VISIBLE_DAYS = 45;
 
-export const BOARD_COLUMNS = ["NEW", "CONTACTED", "QUOTED", "DOCUMENTATION", "SUBMITTED", "WON", "NO_RESPONSE", "DISCARDED"] as const;
+export const BOARD_COLUMNS = ["RECONTACTED", "NEW", "CONTACTED", "QUOTED", "DOCUMENTATION", "SUBMITTED", "WON", "NO_RESPONSE", "DISCARDED"] as const;
 export type BoardColumn = (typeof BOARD_COLUMNS)[number];
 
 export const BOARD_DATE_PRESETS = { "7d": "7 días", "30d": "30 días", "90d": "90 días", month: "Este mes", ytd: "Año", all: "Todo" } as const;
@@ -102,8 +102,10 @@ export type BoardCard = {
   actionState: "overdue" | "today" | "next" | "none";
 };
 
-function columnOf(stage: LeadStage, lostReason: string | null): BoardColumn {
+function columnOf(stage: LeadStage, lostReason: string | null, reengagedAt: Date | null): BoardColumn {
   if (stage === "LOST") return lostReason === "NO_RESPONSE" ? "NO_RESPONSE" : "DISCARDED";
+  // Came back through a campaign: stays in Recontactados until the seller moves it on.
+  if (stage === "NEW" && reengagedAt) return "RECONTACTED";
   return stage as BoardColumn;
 }
 
@@ -141,7 +143,7 @@ export async function loadBoard(db: Database, input: { orgId: string; role: Sess
     zone: leads.zone, incomeType: leads.incomeType, source: leads.source, provider: healthProviders.name, plan: healthPlans.name,
     quotedProviderId: leads.quotedProviderId, quotedPlanId: leads.quotedPlanId, quotedAmount: leads.quotedAmount,
     assigneeId: leads.assignedToId, assigneeName: users.fullName, createdAt: leads.createdAt, firstOpenedAt: leads.firstOpenedAt,
-    responded: leads.responded, interested: leads.interested,
+    responded: leads.responded, interested: leads.interested, reengagedAt: leads.reengagedAt,
   })
     .from(leads)
     .innerJoin(contacts, eq(leads.contactId, contacts.id))
@@ -170,7 +172,7 @@ export async function loadBoard(db: Database, input: { orgId: string; role: Sess
     const family = Array.isArray(r.familyGroup) ? r.familyGroup : [];
     return {
       id: r.id,
-      column: columnOf(r.stage, r.lostReason),
+      column: columnOf(r.stage, r.lostReason, r.reengagedAt),
       stage: r.stage,
       score: r.score,
       scoreBand: r.scoreBand,

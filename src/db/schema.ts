@@ -480,6 +480,9 @@ export const leads = pgTable(
     /** Archivados: oportunidad archivada (fuera del tablero y listas). */
     archivedAt: timestamp("archived_at", { withTimezone: true }),
     archivedReason: text("archived_reason"),
+    /** Recontactados (0005): volvió por una campaña (Nunca respondieron, Perdidos o Archivados) y aceptó. */
+    reengagedAt: timestamp("reengaged_at", { withTimezone: true }),
+    reengagedCampaignId: uuid("reengaged_campaign_id"),
     isDemo: boolean("is_demo").notNull().default(false),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),

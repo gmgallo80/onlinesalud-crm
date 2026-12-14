@@ -78,6 +78,10 @@ export const outreachRecipients = pgTable(
     /** SENT | MOCK | FAILED | SKIPPED */
     status: text("status").notNull(),
     detail: text("detail"),
+    /** Result of the campaign for this person (0005): ACCEPTED (back to the funnel as Recontactado) | DECLINED. */
+    response: text("response"),
+    respondedAt: timestamp("responded_at", { withTimezone: true }),
+    responseById: uuid("response_by_id").references(() => users.id, { onDelete: "set null" }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [primaryKey({ columns: [t.campaignId, t.contactId] })]

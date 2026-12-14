@@ -10,7 +10,7 @@ import { requireCapabilityOrThrow } from "@/lib/auth/require-auth";
 import { resolveDbUserId } from "@/lib/auth/resolve-user";
 import { getDefaultOrganizationId } from "@/lib/org";
 import { rateLimit } from "@/lib/rate-limit";
-import { countAudience, resolveAudience, runCampaign, type OutreachChannel } from "@/services/outreach";
+import { countAudience, resolveAudience, runCampaign, setRecipientResponse, type OutreachChannel } from "@/services/outreach";
 
 import { isSelfLoop, parseAction, parseAudience, parseTrigger } from "./types";
 
@@ -88,7 +88,7 @@ export async function deleteRuleAction(id: string): Promise<Result> {
   }
 }
 
-export type AudienceInput = { include: string[]; match: "any" | "all"; exclude: string[]; includeArchived: boolean };
+export type AudienceInput = { include: string[]; match: "any" | "all"; exclude: string[]; includeArchived: boolean; segments?: string[] };
 
 export async function previewAudienceAction(input: AudienceInput): Promise<
   { ok: true; total: number; withEmail: number; sample: { id: string; name: string }[] } | { ok: false; error: string }
@@ -120,6 +120,23 @@ export async function runCampaignAction(input: {
     const r = await runCampaign(db, { orgId, actorUserId: dbUserId, name: String(input.name ?? ""), channel, audience, action });
     revalidatePath("/admin/automatizacion");
     return { ok: true, id: r.id, sent: r.sent, failed: r.failed, skipped: r.skipped };
+  } catch (err) {
+    return fail(err);
+  }
+}
+
+/** Campaign result for one person: Acepta (back to the funnel as Recontactado) / No le interesa / clear. */
+export async function respondRecipientAction(campaignId: string, contactId: string, response: "ACCEPTED" | "DECLINED" | null): Promise<Result> {
+  try {
+    const { orgId, dbUserId } = await actor();
+    if (!UUID.test(String(campaignId)) || !UUID.test(String(contactId))) throw new Error("Datos inválidos");
+    if (response !== null && response !== "ACCEPTED" && response !== "DECLINED") throw new Error("Resultado inválido");
+    const r = await setRecipientResponse(db, { orgId, campaignId, contactId, response, actorUserId: dbUserId });
+    revalidatePath(`/admin/automatizacion/campanas/${campaignId}`);
+    revalidatePath("/admin/pipeline");
+    revalidatePath("/admin/archivados");
+    if (r.leadId) revalidatePath(`/admin/leads/${r.leadId}`);
+    return { ok: true };
   } catch (err) {
     return fail(err);
   }

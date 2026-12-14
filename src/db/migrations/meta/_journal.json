@@ -36,6 +36,13 @@
       "when": 1796947200000,
       "tag": "0004_rebrand_opciones_de_salud",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797292800000,
+      "tag": "0005_campaign_reengagement",
+      "breakpoints": true
     }
   ]
 }

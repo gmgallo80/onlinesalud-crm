@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 
 import { previewAudienceAction, runCampaignAction } from "./actions";
 import type { BuilderOptions } from "./rule-builder";
+import { AUDIENCE_SEGMENTS, AUDIENCE_SEGMENT_LABELS, type AudienceSegment } from "./types";
 
 const field = "h-10 w-full rounded-md border border-input bg-background px-3 text-sm";
 const label = "block text-xs font-medium text-muted-foreground";
@@ -28,12 +29,14 @@ export function CampaignBuilder({ options }: { options: BuilderOptions }) {
   const [exclude, setExclude] = useState<string[]>([]);
   const [match, setMatch] = useState<"any" | "all">("any");
   const [includeArchived, setIncludeArchived] = useState(false);
+  const [segments, setSegments] = useState<AudienceSegment[]>([]);
   const [channel, setChannel] = useState<Channel>("TASK");
   const [action, setAction] = useState<Record<string, string>>({ title: "Contactar por campaña", taskType: "CALL", priority: "MEDIUM", dueInHours: "24" });
   const [preview, setPreview] = useState<{ total: number; withEmail: number; sample: { id: string; name: string }[] } | null>(null);
   const [armed, setArmed] = useState(false);
 
-  const audience = { include, exclude, match, includeArchived };
+  const audience = { include, exclude, match, includeArchived, segments };
+  const ready = include.length > 0 || segments.length > 0;
   const toggle = (list: string[], set: (v: string[]) => void, id: string) => {
     set(list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
     setPreview(null);
@@ -87,10 +90,6 @@ export function CampaignBuilder({ options }: { options: BuilderOptions }) {
       </div>
     ));
 
-  if (!options.tags.length) {
-    return <p className="rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-500">Primero creá etiquetas en Configuración → Etiquetas y asignalas a los contactos.</p>;
-  }
-
   return (
     <div className="space-y-5 rounded-xl border border-slate-200 bg-white p-5">
       <label className={label}>
@@ -98,34 +97,60 @@ export function CampaignBuilder({ options }: { options: BuilderOptions }) {
         <input className={field} value={name} maxLength={120} onChange={(e) => setName(e.target.value)} placeholder="Ej. Monotributistas sin cotizar — diciembre" />
       </label>
 
+      <section className="space-y-2 rounded-lg border border-teal-200 bg-teal-50/40 p-3">
+        <h3 className="text-sm font-semibold">Recontactar del embudo</h3>
+        <p className="text-xs text-muted-foreground">
+          Personas que quedaron afuera. Se dejan de lado las que ya tienen una oportunidad en curso o son clientes. Los que acepten vuelven al embudo como <strong>Recontactados</strong> desde el resultado de la campaña.
+        </p>
+        <div className="flex flex-wrap gap-2">
+          {AUDIENCE_SEGMENTS.map((seg) => {
+            const on = segments.includes(seg);
+            return (
+              <button
+                key={seg}
+                type="button"
+                aria-pressed={on}
+                onClick={() => { setSegments(on ? segments.filter((x) => x !== seg) : [...segments, seg]); setPreview(null); setArmed(false); }}
+                className={cn("rounded-full border px-3 py-1.5 text-xs font-medium", on ? "border-teal-400 bg-teal-100 text-teal-900" : "border-dashed border-slate-300 text-slate-600")}
+              >
+                {on ? "✓ " : ""}{AUDIENCE_SEGMENT_LABELS[seg]}
+              </button>
+            );
+          })}
+        </div>
+        {segments.length ? <p className="text-xs text-muted-foreground">Si además elegís etiquetas abajo, tienen que cumplir las dos cosas.</p> : null}
+      </section>
+
       <div className="grid gap-5 lg:grid-cols-2">
         <section className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-sm font-semibold">Contactos con estas etiquetas</h3>
+            <h3 className="text-sm font-semibold">{segments.length ? "Y con estas etiquetas (opcional)" : "Contactos con estas etiquetas"}</h3>
             <select className="h-8 rounded-md border px-2 text-xs" value={match} onChange={(e) => { setMatch(e.target.value as "any" | "all"); setPreview(null); }}>
               <option value="any">Alguna de ellas</option>
               <option value="all">Todas</option>
             </select>
           </div>
-          {chips(include, setInclude, "include")}
+          {options.tags.length ? chips(include, setInclude, "include") : <p className="text-xs text-muted-foreground">Todavía no hay etiquetas (Configuración → Etiquetas).</p>}
         </section>
         <section className="space-y-3">
           <h3 className="text-sm font-semibold">Excluir los que tengan</h3>
           {chips(exclude, setExclude, "exclude")}
-          <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={includeArchived} onChange={(e) => { setIncludeArchived(e.target.checked); setPreview(null); }} /> Incluir contactos con oportunidades archivadas
-          </label>
+          {!segments.length ? (
+            <label className="flex items-center gap-2 text-sm">
+              <input type="checkbox" checked={includeArchived} onChange={(e) => { setIncludeArchived(e.target.checked); setPreview(null); }} /> Incluir contactos con oportunidades archivadas
+            </label>
+          ) : null}
         </section>
       </div>
 
       <div className="flex flex-wrap items-center gap-3 rounded-lg bg-slate-50 p-3 text-sm">
-        <Button type="button" variant="outline" disabled={pending || !include.length} onClick={doPreview}>Ver cuántos son</Button>
+        <Button type="button" variant="outline" disabled={pending || !ready} onClick={doPreview}>Ver cuántos son</Button>
         {preview ? (
           <span>
             <strong>{preview.total}</strong> contactos · {preview.withEmail} con email
             {preview.sample.length ? <span className="text-slate-500"> · {preview.sample.map((s) => s.name).join(", ")}{preview.total > preview.sample.length ? "…" : ""}</span> : null}
           </span>
-        ) : <span className="text-slate-500">Elegí etiquetas y mirá el alcance antes de enviar.</span>}
+        ) : <span className="text-slate-500">Elegí un grupo del embudo o etiquetas y mirá el alcance antes de enviar.</span>}
       </div>
 
       <section className="space-y-3">
@@ -159,7 +184,7 @@ export function CampaignBuilder({ options }: { options: BuilderOptions }) {
       </section>
 
       <div className="flex flex-wrap items-center gap-3">
-        <Button type="button" onClick={send} disabled={pending || !include.length} variant={armed ? "destructive" : "default"} onBlur={() => setArmed(false)}>
+        <Button type="button" onClick={send} disabled={pending || !ready} variant={armed ? "destructive" : "default"} onBlur={() => setArmed(false)}>
           {pending ? "Enviando…" : armed ? `¿Confirmás? ${preview ? `${preview.total} contactos` : ""}` : "Enviar campaña"}
         </Button>
         <span className="text-xs text-muted-foreground">Máximo 500 contactos por campaña. Mientras el email y WhatsApp estén en modo prueba no sale nada real.</span>

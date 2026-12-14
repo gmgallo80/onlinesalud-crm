@@ -126,13 +126,31 @@ export function matchesEvent(
   return false;
 }
 
-/** Audience by tags for campaigns. */
-export type Audience = { include: string[]; match: "any" | "all"; exclude: string[]; includeArchived: boolean };
+/** Funnel segments a campaign can go back to (recontact). */
+export const AUDIENCE_SEGMENTS = ["NO_RESPONSE", "LOST", "ARCHIVED"] as const;
+export type AudienceSegment = (typeof AUDIENCE_SEGMENTS)[number];
+export const AUDIENCE_SEGMENT_LABELS: Record<AudienceSegment, string> = {
+  NO_RESPONSE: "Nunca respondieron",
+  LOST: "Perdidos (descartados)",
+  ARCHIVED: "Archivados",
+};
 
-export function parseAudience(raw: { include?: unknown; match?: unknown; exclude?: unknown; includeArchived?: unknown }): Audience {
-  const ids = (v: unknown) => (Array.isArray(v) ? v : typeof v === "string" ? [v] : []).map((x) => String(x)).filter((x) => UUID.test(x));
+/**
+ * Audience for campaigns: by tags, by funnel segment, or both (a contact must match the tags
+ * and be in one of the segments). With segments, contacts with an active opportunity are left out.
+ */
+export type Audience = { include: string[]; match: "any" | "all"; exclude: string[]; includeArchived: boolean; segments?: AudienceSegment[] };
+
+export function parseAudience(raw: { include?: unknown; match?: unknown; exclude?: unknown; includeArchived?: unknown; segments?: unknown }): Audience {
+  const list = (v: unknown) => (Array.isArray(v) ? v : typeof v === "string" ? [v] : []).map((x) => String(x));
+  const ids = (v: unknown) => list(v).filter((x) => UUID.test(x));
   const include = [...new Set(ids(raw.include))].slice(0, 20);
-  if (!include.length) throw new Error("Elegí al menos una etiqueta");
+  const segments = [...new Set(list(raw.segments))].filter((x): x is AudienceSegment => (AUDIENCE_SEGMENTS as readonly string[]).includes(x));
+  if (!include.length && !segments.length) throw new Error("Elegí al menos una etiqueta o un grupo del embudo");
   const exclude = [...new Set(ids(raw.exclude))].filter((x) => !include.includes(x)).slice(0, 20);
-  return { include, match: raw.match === "all" ? "all" : "any", exclude, includeArchived: raw.includeArchived === true || raw.includeArchived === "on" };
+  return {
+    include, match: raw.match === "all" ? "all" : "any", exclude,
+    includeArchived: raw.includeArchived === true || raw.includeArchived === "on",
+    ...(segments.length ? { segments } : {}),
+  };
 }
